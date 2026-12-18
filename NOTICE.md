@@ -3,6 +3,11 @@
 This project is not affiliated with or endorsed by Luckfox, Rockchip, Espressif, or the
 display/module vendor.
 
+The MIT License in [LICENSE](LICENSE) applies only to the original scripts, documentation,
+and configuration authored for this project. It does not grant rights to the Luckfox boot
+image, kernel, vendor initialization data, or other third-party components described below;
+those remain subject to their own licenses.
+
 ## Boot images
 
 `current/p2.img.gz.part00..02` and `previous/p2.img.gz.part00..02` are gzip-compressed,

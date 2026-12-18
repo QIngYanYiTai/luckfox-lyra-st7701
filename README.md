@@ -96,6 +96,7 @@ sudo bash install.sh --version factory    # 恢复原厂 boot（需要 factory_p
 │   ├── DRIVER.md              屏幕驱动与设备树说明
 │   ├── REFRESH_TEST.md        刷新率/动态输出测试数据
 │   └── RASPBERRY_PI.md        树莓派限制与待确认事项
+├── LICENSE                    MIT License（脚本和文档）
 ├── NOTICE.md                  第三方/固件来源声明
 └── README.md
 ```
@@ -163,5 +164,7 @@ Luckfox 内核现有的 `panel-simple-dsi` 驱动即可工作，不需要新增�
 
 ## 许可
 
-本仓库目前未附 LICENSE 文件；作者可在确认第三方固件/image 再分发条款后选择许可证。
-在另行声明前，脚本与文档不构成明示或默示的再分发授权；`p2.img.gz.part*` 的使用受原厂固件及第三方条款约束。
+本仓库中的原创脚本、文档和配置以 **MIT License** 发布，版权归 QIngYanYiTai，见 [LICENSE](LICENSE)。
+
+仓库中的 `p2.img.gz.part*` 是从 Luckfox 官方 boot 镜像修改而来，内含原厂 kernel/resource 等第三方内容，
+不属于上述 MIT 授权的范围；其使用和再分发受原厂固件及第三方组件条款约束，详见 [NOTICE.md](NOTICE.md)。
