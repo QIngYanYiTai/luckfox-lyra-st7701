@@ -1,0 +1,12 @@
+name: v2-20261218-vfp41-60hz
+date: 2026-12-18
+platform: Luckfox Lyra Zero W (RK3506G)
+kernel: 6.1.99 #2 SMP PREEMPT armv7l
+panel: DE040_ST7701 480x480 2-lane RGB888
+timing: DPI 20 MHz, HBP/HFP 50/50, VBP/VFP 50/41, HSW/VSW 2/2
+refresh: measured 59.973 Hz (mean 16.6742 ms, jitter sd 0.0116 ms)
+use: video-optimal ~60 Hz
+dsi: flags=0xc03, lane-rate=500 Mb/s, lanes=2, format=RGB888 (0x3A=0x77)
+init: DCS SWRESET 0x01 (20 ms) + 35 vendor commands, MADCTL 0x36=0x00
+orientation: correct as confirmed by user; do not flip
+p2_sha256: bf5cdfcb446d07a6b2943a431b118fe5d6ca5191e4aa884e5fc9352e52415318

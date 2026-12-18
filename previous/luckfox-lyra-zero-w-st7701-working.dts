@@ -1,0 +1,4120 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x01>;
+	#size-cells = <0x01>;
+	compatible = "rockchip,rk3506g-demo-display-control\0rockchip,rk3506";
+	interrupt-parent = <0x01>;
+	model = "Luckfox Lyra Zero W";
+
+	aliases {
+		gpio0 = "/pinctrl/gpio@ff940000";
+		gpio1 = "/pinctrl/gpio@ff870000";
+		gpio2 = "/pinctrl/gpio@ff1c0000";
+		gpio3 = "/pinctrl/gpio@ff1d0000";
+		gpio4 = "/pinctrl/gpio@ff1e0000";
+		i2c0 = "/i2c@ff040000";
+		i2c1 = "/i2c@ff050000";
+		i2c2 = "/i2c@ff060000";
+		serial0 = "/serial@ff0a0000";
+		serial1 = "/serial@ff0b0000";
+		serial2 = "/serial@ff0c0000";
+		serial3 = "/serial@ff0d0000";
+		serial4 = "/serial@ff0e0000";
+		serial5 = "/serial@ff4e0000";
+		spi0 = "/spi@ff120000";
+		spi1 = "/spi@ff130000";
+		spi2 = "/spi@ff488000";
+		spi3 = "/flexbus@ff880000/fspi";
+		spi4 = "/flexbus@ff880000/spi";
+		ethernet0 = "/ethernet@ff4c8000";
+		ethernet1 = "/ethernet@ff4d0000";
+		pwm0_4ch_0 = "/pwm@ff930000";
+		pwm0_4ch_1 = "/pwm@ff931000";
+		pwm0_4ch_2 = "/pwm@ff932000";
+		pwm0_4ch_3 = "/pwm@ff933000";
+		pwm1_8ch_0 = "/pwm@ff170000";
+		pwm1_8ch_1 = "/pwm@ff171000";
+		pwm1_8ch_2 = "/pwm@ff172000";
+		pwm1_8ch_3 = "/pwm@ff173000";
+		pwm1_8ch_4 = "/pwm@ff174000";
+		pwm1_8ch_5 = "/pwm@ff175000";
+		pwm1_8ch_6 = "/pwm@ff176000";
+		pwm1_8ch_7 = "/pwm@ff177000";
+	};
+
+	clocks {
+		compatible = "simple-bus";
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		ranges;
+
+		clk-rc {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x61a80>;
+			clock-output-names = "clk_rc";
+		};
+
+		xin24m {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x16e3600>;
+			clock-output-names = "xin24m";
+		};
+
+		xin32k {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x8000>;
+			clock-output-names = "xin32k";
+		};
+
+		clk-spdifrx-to-asrc {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x00>;
+			clock-output-names = "clk_spdifrx_to_asrc";
+		};
+
+		mclkin-sai0 {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x00>;
+			clock-output-names = "sai0_mclk_in";
+		};
+
+		mclkin-sai1 {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x00>;
+			clock-output-names = "sai1_mclk_in";
+		};
+
+		mclkin-sai2 {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x00>;
+			clock-output-names = "sai2_mclk_in";
+		};
+
+		mclkin-sai3 {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x00>;
+			clock-output-names = "sai3_mclk_in";
+		};
+
+		mclkout-sai0@ff910004 {
+			compatible = "rockchip,clk-out";
+			reg = <0xff910004 0x04>;
+			clocks = <0x02 0x9e>;
+			#clock-cells = <0x00>;
+			clock-output-names = "mclk_sai0_to_io";
+			rockchip,bit-shift = <0x08>;
+		};
+
+		mclkout-sai1@ff910004 {
+			compatible = "rockchip,clk-out";
+			reg = <0xff910004 0x04>;
+			clocks = <0x02 0xa1>;
+			#clock-cells = <0x00>;
+			clock-output-names = "mclk_sai1_to_io";
+			rockchip,bit-shift = <0x09>;
+		};
+
+		mclkout-sai2@ff288004 {
+			compatible = "rockchip,clk-out";
+			reg = <0xff288004 0x04>;
+			clocks = <0x02 0xc1>;
+			#clock-cells = <0x00>;
+			clock-output-names = "mclk_sai2_to_io";
+			rockchip,bit-shift = <0x02>;
+		};
+
+		mclkout-sai3@ff288004 {
+			compatible = "rockchip,clk-out";
+			reg = <0xff288004 0x04>;
+			clocks = <0x02 0xc5>;
+			#clock-cells = <0x00>;
+			clock-output-names = "mclk_sai3_to_io";
+			rockchip,bit-shift = <0x03>;
+		};
+
+		pvtpll-core@ff840000 {
+			compatible = "rockchip,rk3506-core-pvtpll\0syscon";
+			reg = <0xff840000 0x100>;
+			#clock-cells = <0x00>;
+			clock-output-names = "clk_core_pvtpll";
+			assigned-clocks = <0x03>;
+			assigned-clock-rates = <0x47868c00>;
+			phandle = <0x03>;
+		};
+
+		sai0-fs {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x00>;
+			clock-output-names = "sai0_fs";
+		};
+
+		sai1-fs {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x00>;
+			clock-output-names = "sai1_fs";
+		};
+
+		sai2-fs {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x00>;
+			clock-output-names = "sai2_fs";
+		};
+
+		sai3-fs {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x00>;
+			clock-output-names = "sai3_fs";
+		};
+	};
+
+	cpus {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		cpu@f00 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a7";
+			reg = <0xf00>;
+			enable-method = "psci";
+			clocks = <0x02 0x0f>;
+			operating-points-v2 = <0x04>;
+			cpu-supply = <0x05>;
+			status = "okay";
+			phandle = <0x07>;
+		};
+
+		cpu@f01 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a7";
+			reg = <0xf01>;
+			enable-method = "psci";
+			clocks = <0x02 0x0f>;
+			operating-points-v2 = <0x04>;
+			phandle = <0x08>;
+		};
+
+		cpu@f02 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a7";
+			reg = <0xf02>;
+			enable-method = "psci";
+			clocks = <0x02 0x0f>;
+			operating-points-v2 = <0x04>;
+			phandle = <0x09>;
+		};
+	};
+
+	cpu0-opp-table {
+		compatible = "operating-points-v2";
+		opp-shared;
+		nvmem-cells = <0x06>;
+		nvmem-cell-names = "leakage";
+		rockchip,temp-freq-table = <0x14c08 0xf6180 0x186a0 0x927c0>;
+		rockchip,pvtm-voltage-sel = <0x00 0x630 0x00 0x631 0x653 0x01 0x654 0x676 0x02 0x677 0x699 0x03 0x69a 0x6bc 0x04 0x6bd 0x6df 0x05 0x6e0 0x702 0x06 0x703 0x270f 0x07>;
+		rockchip,pvtm-pvtpll;
+		rockchip,pvtm-offset = <0x18>;
+		rockchip,pvtm-sample-time = <0x1f4>;
+		rockchip,pvtm-freq = <0x188940>;
+		rockchip,pvtm-volt = <0xf4240>;
+		rockchip,pvtm-ref-temp = <0x28>;
+		rockchip,pvtm-temp-prop = <0x00 0x00>;
+		rockchip,pvtm-thermal-zone = "soc-thermal";
+		rockchip,grf = <0x03>;
+		rockchip,temp-hysteresis = <0x1388>;
+		rockchip,low-temp = <0x2710>;
+		rockchip,low-temp-min-volt = <0xdbba0>;
+		phandle = <0x04>;
+
+		opp-600000000 {
+			opp-hz = <0x00 0x23c34600>;
+			opp-microvolt = <0xcf850 0xcf850 0xf4240>;
+			clock-latency-ns = <0x9c40>;
+			opp-suspend;
+		};
+
+		opp-800000000 {
+			opp-hz = <0x00 0x2faf0800>;
+			opp-microvolt = <0xcf850 0xcf850 0xf4240>;
+			clock-latency-ns = <0x9c40>;
+		};
+
+		opp-1008000000 {
+			opp-hz = <0x00 0x3c14dc00>;
+			opp-microvolt = <0xcf850 0xcf850 0xf4240>;
+			opp-microvolt-L0 = <0xd59f8 0xd59f8 0xf4240>;
+			clock-latency-ns = <0x9c40>;
+		};
+
+		opp-1200000000 {
+			opp-hz = <0x00 0x47868c00>;
+			opp-microvolt = <0xcf850 0xcf850 0xf4240>;
+			opp-microvolt-L0 = <0xd59f8 0xd59f8 0xf4240>;
+			clock-latency-ns = <0x9c40>;
+		};
+
+		opp-1296000000 {
+			opp-hz = <0x00 0x4d3f6400>;
+			opp-microvolt = <0xdbba0 0xdbba0 0xf4240>;
+			opp-microvolt-L0 = <0xdbba0 0xdbba0 0xf4240>;
+			opp-microvolt-L1 = <0xd8acc 0xd8acc 0xf4240>;
+			opp-microvolt-L2 = <0xd59f8 0xd59f8 0xf4240>;
+			opp-microvolt-L3 = <0xd2924 0xd2924 0xf4240>;
+			opp-microvolt-L4 = <0xcf850 0xcf850 0xf4240>;
+			opp-microvolt-L5 = <0xcf850 0xcf850 0xf4240>;
+			opp-microvolt-L6 = <0xcf850 0xcf850 0xf4240>;
+			opp-microvolt-L7 = <0xcf850 0xcf850 0xf4240>;
+			clock-latency-ns = <0x9c40>;
+		};
+
+		opp-1416000000 {
+			opp-hz = <0x00 0x54667200>;
+			opp-microvolt = <0xe4e1c 0xe4e1c 0xf4240>;
+			opp-microvolt-L0 = <0xe4e1c 0xe4e1c 0xf4240>;
+			opp-microvolt-L1 = <0xe1d48 0xe1d48 0xf4240>;
+			opp-microvolt-L2 = <0xdec74 0xdec74 0xf4240>;
+			opp-microvolt-L3 = <0xdbba0 0xdbba0 0xf4240>;
+			opp-microvolt-L4 = <0xd8acc 0xd8acc 0xf4240>;
+			opp-microvolt-L5 = <0xd59f8 0xd59f8 0xf4240>;
+			opp-microvolt-L6 = <0xd2924 0xd2924 0xf4240>;
+			opp-microvolt-L7 = <0xcf850 0xcf850 0xf4240>;
+			clock-latency-ns = <0x9c40>;
+		};
+
+		opp-1512000000 {
+			opp-hz = <0x00 0x5a1f4a00>;
+			opp-microvolt = <0xee098 0xee098 0xf4240>;
+			opp-microvolt-L0 = <0xee098 0xee098 0xf4240>;
+			opp-microvolt-L1 = <0xeafc4 0xeafc4 0xf4240>;
+			opp-microvolt-L2 = <0xe7ef0 0xe7ef0 0xf4240>;
+			opp-microvolt-L3 = <0xe4e1c 0xe4e1c 0xf4240>;
+			opp-microvolt-L4 = <0xe1d48 0xe1d48 0xf4240>;
+			opp-microvolt-L5 = <0xdec74 0xdea80 0xf4240>;
+			opp-microvolt-L6 = <0xdbba0 0xdbba0 0xf4240>;
+			opp-microvolt-L7 = <0xd8acc 0xd8acc 0xf4240>;
+			clock-latency-ns = <0x9c40>;
+		};
+	};
+
+	arm-pmu {
+		compatible = "arm,cortex-a7-pmu";
+		interrupts = <0x00 0x79 0x04 0x00 0x7a 0x04 0x00 0x7b 0x04>;
+		interrupt-affinity = <0x07 0x08 0x09>;
+	};
+
+	cpuinfo {
+		compatible = "rockchip,cpuinfo";
+		nvmem-cells = <0x0a 0x0b 0x0c>;
+		nvmem-cell-names = "id\0cpu-version\0cpu-code";
+	};
+
+	psci {
+		compatible = "arm,psci-1.0";
+		method = "smc";
+	};
+
+	reserved-memory {
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		ranges;
+
+		trust@0 {
+			reg = <0x00 0x62000>;
+		};
+
+		linux,cma {
+			compatible = "shared-dma-pool";
+			reusable;
+			size = <0x2000000>;
+			linux,cma-default;
+		};
+
+		drm-logo@0 {
+			compatible = "rockchip,drm-logo";
+			reg = <0x00 0x00>;
+			phandle = <0x1dc>;
+		};
+
+		ramoops@83000 {
+			compatible = "ramoops";
+			reg = <0x83000 0x2d000>;
+			boot-log-size = <0xd000>;
+			boot-log-count = <0x01>;
+			console-size = <0x20000>;
+			pmsg-size = <0x00>;
+			ftrace-size = <0x00>;
+			record-size = <0x00>;
+		};
+	};
+
+	rockchip-suspend {
+		compatible = "rockchip,pm-config";
+		status = "okay";
+		rockchip,sleep-mode-config = <0xb4>;
+		rockchip,wakeup-config = <0x08>;
+	};
+
+	rockchip-system-monitor {
+		compatible = "rk3506,system-monitor";
+		rockchip,thermal-zone = "soc-thermal";
+		rockchip,temp-ddr-ref-mode = <0xffff63c0 0x01 0x124f8 0x04>;
+	};
+
+	thermal-zones {
+
+		soc-thermal {
+			polling-delay-passive = <0x14>;
+			polling-delay = <0x3e8>;
+			thermal-sensors = <0x0d 0x00>;
+
+			trips {
+
+				soc-crit {
+					temperature = <0x1c138>;
+					hysteresis = <0x7d0>;
+					type = "critical";
+				};
+			};
+		};
+	};
+
+	timer {
+		compatible = "arm,armv7-timer";
+		interrupts = <0x01 0x0d 0x704 0x01 0x0e 0x704 0x01 0x0b 0x704 0x01 0x0a 0x704>;
+		clock-frequency = <0x16e3600>;
+	};
+
+	dma-controller@ff000000 {
+		compatible = "arm,pl330\0arm,primecell";
+		reg = <0xff000000 0x4000>;
+		interrupts = <0x00 0x74 0x04 0x00 0x75 0x04>;
+		clocks = <0x02 0x48>;
+		clock-names = "apb_pclk";
+		#dma-cells = <0x05>;
+		arm,pl330-periph-burst;
+		phandle = <0x10>;
+	};
+
+	dma-controller@ff008000 {
+		compatible = "arm,pl330\0arm,primecell";
+		reg = <0xff008000 0x4000>;
+		interrupts = <0x00 0x76 0x04 0x00 0x77 0x04>;
+		clocks = <0x02 0x49>;
+		clock-names = "apb_pclk";
+		#dma-cells = <0x05>;
+		arm,pl330-periph-burst;
+		phandle = <0x12>;
+	};
+
+	i2c@ff040000 {
+		compatible = "rockchip,rk3506-i2c\0rockchip,rk3399-i2c";
+		reg = <0xff040000 0x1000>;
+		interrupts = <0x00 0x28 0x04>;
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		clocks = <0x02 0x7c 0x02 0x7b>;
+		clock-names = "i2c\0pclk";
+		status = "disabled";
+	};
+
+	i2c@ff050000 {
+		compatible = "rockchip,rk3506-i2c\0rockchip,rk3399-i2c";
+		reg = <0xff050000 0x1000>;
+		interrupts = <0x00 0x29 0x04>;
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		clocks = <0x02 0x7e 0x02 0x7d>;
+		clock-names = "i2c\0pclk";
+		status = "disabled";
+	};
+
+	i2c@ff060000 {
+		compatible = "rockchip,rk3506-i2c\0rockchip,rk3399-i2c";
+		reg = <0xff060000 0x1000>;
+		interrupts = <0x00 0x2a 0x04>;
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		clocks = <0x02 0x80 0x02 0x7f>;
+		clock-names = "i2c\0pclk";
+		status = "okay";
+		pinctrl-names = "default";
+		pinctrl-0 = <0x0e 0x0f>;
+
+		gt9271@5d {
+			status = "okay";
+			compatible = "goodix,gt9271";
+			reg = <0x5d>;
+			pinctrl-names = "default";
+		};
+
+		gt911@14 {
+			status = "okay";
+			compatible = "goodix,gt911";
+			reg = <0x14>;
+		};
+
+		ft5406@38 {
+			status = "okay";
+			compatible = "edt,edt-ft5506";
+			reg = <0x38>;
+			touchscreen-inverted-x;
+			touchscreen-inverted-y;
+			touchscreen-size-x = <0x320>;
+			touchscreen-size-y = <0x1e0>;
+		};
+
+		ws-bl@45 {
+			status = "okay";
+			compatible = "waveshare,dsi-backlight";
+			reg = <0x45>;
+			default-brightness-level = <0xc8>;
+			max-brightness-level = <0xff>;
+			min-brightness-level = <0x05>;
+		};
+	};
+
+	serial@ff0a0000 {
+		compatible = "rockchip,rk3506-uart\0snps,dw-apb-uart";
+		reg = <0xff0a0000 0x100>;
+		interrupts = <0x00 0x22 0x04>;
+		reg-shift = <0x02>;
+		reg-io-width = <0x04>;
+		dmas = <0x10 0x04 0xff2880a8 0x3000100 0x00 0x00 0x10 0x05 0xff2880a8 0xc000400 0x00 0x00>;
+		clocks = <0x02 0x76 0x02 0x71>;
+		clock-names = "baudclk\0apb_pclk";
+		pinctrl-names = "default";
+		pinctrl-0 = <0x11>;
+		status = "disabled";
+	};
+
+	serial@ff0b0000 {
+		compatible = "rockchip,rk3506-uart\0snps,dw-apb-uart";
+		reg = <0xff0b0000 0x100>;
+		interrupts = <0x00 0x23 0x04>;
+		reg-shift = <0x02>;
+		reg-io-width = <0x04>;
+		dmas = <0x10 0x06 0xff2880a8 0x30001000 0x00 0x00 0x10 0x07 0xff2880a8 0xc0004000 0x00 0x00>;
+		clocks = <0x02 0x77 0x02 0x72>;
+		clock-names = "baudclk\0apb_pclk";
+		status = "disabled";
+	};
+
+	serial@ff0c0000 {
+		compatible = "rockchip,rk3506-uart\0snps,dw-apb-uart";
+		reg = <0xff0c0000 0x100>;
+		interrupts = <0x00 0x24 0x04>;
+		reg-shift = <0x02>;
+		reg-io-width = <0x04>;
+		dmas = <0x10 0x08 0xff2880ac 0x30001 0x00 0x00 0x10 0x09 0xff2880ac 0xc0004 0x00 0x00>;
+		clocks = <0x02 0x78 0x02 0x73>;
+		clock-names = "baudclk\0apb_pclk";
+		status = "disabled";
+	};
+
+	serial@ff0d0000 {
+		compatible = "rockchip,rk3506-uart\0snps,dw-apb-uart";
+		reg = <0xff0d0000 0x100>;
+		interrupts = <0x00 0x25 0x04>;
+		reg-shift = <0x02>;
+		reg-io-width = <0x04>;
+		dmas = <0x10 0x0a 0xff2880ac 0x300010 0x00 0x00 0x10 0x0b 0xff2880ac 0xc00040 0x00 0x00>;
+		clocks = <0x02 0x79 0x02 0x74>;
+		clock-names = "baudclk\0apb_pclk";
+		status = "disabled";
+	};
+
+	serial@ff0e0000 {
+		compatible = "rockchip,rk3506-uart\0snps,dw-apb-uart";
+		reg = <0xff0e0000 0x100>;
+		interrupts = <0x00 0x26 0x04>;
+		reg-shift = <0x02>;
+		reg-io-width = <0x04>;
+		dmas = <0x12 0x0c 0x00 0x00 0x00 0x00 0x12 0x0d 0x00 0x00 0x00 0x00>;
+		clocks = <0x02 0x7a 0x02 0x75>;
+		clock-names = "baudclk\0apb_pclk";
+		status = "disabled";
+	};
+
+	spi@ff120000 {
+		compatible = "rockchip,rk3506-spi\0rockchip,rk3066-spi";
+		reg = <0xff120000 0x1000>;
+		interrupts = <0x00 0x2b 0x04>;
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		clocks = <0x02 0x88 0x02 0x87>;
+		clock-names = "spiclk\0apb_pclk";
+		dmas = <0x10 0x00 0xff2880a8 0x30001 0x00 0x00 0x10 0x01 0xff2880a8 0xc0004 0x00 0x00>;
+		dma-names = "tx\0rx";
+		num-cs = <0x02>;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x13 0x14 0x15>;
+		status = "disabled";
+	};
+
+	spi@ff130000 {
+		compatible = "rockchip,rk3506-spi\0rockchip,rk3066-spi";
+		reg = <0xff130000 0x1000>;
+		interrupts = <0x00 0x2c 0x04>;
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		clocks = <0x02 0x8a 0x02 0x89>;
+		clock-names = "spiclk\0apb_pclk";
+		dmas = <0x10 0x02 0xff2880a8 0x300010 0x00 0x00 0x10 0x03 0xff2880a8 0xc00040 0x00 0x00>;
+		dma-names = "tx\0rx";
+		num-cs = <0x02>;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x16 0x17 0x18>;
+		status = "disabled";
+	};
+
+	pwm@ff170000 {
+		compatible = "rockchip,rk3506-pwm\0rockchip,rk3576-pwm";
+		reg = <0xff170000 0x200>;
+		interrupts = <0x00 0x1a 0x04>;
+		clocks = <0x02 0x82 0x02 0x81>;
+		clock-names = "pwm\0pclk";
+		#pwm-cells = <0x03>;
+		status = "disabled";
+		luckfox,pwm-pinctrls = <0x19 0x1a 0x1b 0x1c 0x1d 0x1e 0x1f 0x20 0x21 0x22 0x23 0x24 0x25 0x26 0x27 0x28 0x29 0x2a 0x2b 0x2c 0x2d 0x2e 0x2f 0x30 0x31 0x32 0x33 0x34 0x35 0x36 0x37 0x38>;
+	};
+
+	pwm@ff171000 {
+		compatible = "rockchip,rk3506-pwm\0rockchip,rk3576-pwm";
+		reg = <0xff171000 0x200>;
+		interrupts = <0x00 0x1b 0x04>;
+		clocks = <0x02 0x82 0x02 0x81>;
+		clock-names = "pwm\0pclk";
+		#pwm-cells = <0x03>;
+		status = "disabled";
+		luckfox,pwm-pinctrls = <0x39 0x3a 0x3b 0x3c 0x3d 0x3e 0x3f 0x40 0x41 0x42 0x43 0x44 0x45 0x46 0x47 0x48 0x49 0x4a 0x4b 0x4c 0x4d 0x4e 0x4f 0x50 0x51 0x52 0x53 0x54 0x55 0x56 0x57 0x58>;
+	};
+
+	pwm@ff172000 {
+		compatible = "rockchip,rk3506-pwm\0rockchip,rk3576-pwm";
+		reg = <0xff172000 0x200>;
+		interrupts = <0x00 0x1c 0x04>;
+		clocks = <0x02 0x82 0x02 0x81>;
+		clock-names = "pwm\0pclk";
+		#pwm-cells = <0x03>;
+		status = "disabled";
+		luckfox,pwm-pinctrls = <0x59 0x5a 0x5b 0x5c 0x5d 0x5e 0x5f 0x60 0x61 0x62 0x63 0x64 0x65 0x66 0x67 0x68 0x69 0x6a 0x6b 0x6c 0x6d 0x6e 0x6f 0x70 0x71 0x72 0x73 0x74 0x75 0x76 0x77 0x78>;
+	};
+
+	pwm@ff173000 {
+		compatible = "rockchip,rk3506-pwm\0rockchip,rk3576-pwm";
+		reg = <0xff173000 0x200>;
+		interrupts = <0x00 0x1d 0x04>;
+		clocks = <0x02 0x82 0x02 0x81>;
+		clock-names = "pwm\0pclk";
+		#pwm-cells = <0x03>;
+		status = "disabled";
+		luckfox,pwm-pinctrls = <0x79 0x7a 0x7b 0x7c 0x7d 0x7e 0x7f 0x80 0x81 0x82 0x83 0x84 0x85 0x86 0x87 0x88 0x89 0x8a 0x8b 0x8c 0x8d 0x8e 0x8f 0x90 0x91 0x92 0x93 0x94 0x95 0x96 0x97 0x98>;
+	};
+
+	pwm@ff174000 {
+		compatible = "rockchip,rk3506-pwm\0rockchip,rk3576-pwm";
+		reg = <0xff174000 0x200>;
+		interrupts = <0x00 0x1e 0x04>;
+		clocks = <0x02 0x82 0x02 0x81>;
+		clock-names = "pwm\0pclk";
+		#pwm-cells = <0x03>;
+		status = "disabled";
+		luckfox,pwm-pinctrls = <0x99 0x9a 0x9b 0x9c 0x9d 0x9e 0x9f 0xa0 0xa1 0xa2 0xa3 0xa4 0xa5 0xa6 0xa7 0xa8 0xa9 0xaa 0xab 0xac 0xad 0xae 0xaf 0xb0 0xb1 0xb2 0xb3 0xb4 0xb5 0xb6 0xb7 0xb8>;
+	};
+
+	pwm@ff175000 {
+		compatible = "rockchip,rk3506-pwm\0rockchip,rk3576-pwm";
+		reg = <0xff175000 0x200>;
+		interrupts = <0x00 0x1f 0x04>;
+		clocks = <0x02 0x82 0x02 0x81>;
+		clock-names = "pwm\0pclk";
+		#pwm-cells = <0x03>;
+		status = "disabled";
+		luckfox,pwm-pinctrls = <0xb9 0xba 0xbb 0xbc 0xbd 0xbe 0xbf 0xc0 0xc1 0xc2 0xc3 0xc4 0xc5 0xc6 0xc7 0xc8 0xc9 0xca 0xcb 0xcc 0xcd 0xce 0xcf 0xd0 0xd1 0xd2 0xd3 0xd4 0xd5 0xd6 0xd7 0xd8>;
+	};
+
+	pwm@ff176000 {
+		compatible = "rockchip,rk3506-pwm\0rockchip,rk3576-pwm";
+		reg = <0xff176000 0x200>;
+		interrupts = <0x00 0x20 0x04>;
+		clocks = <0x02 0x82 0x02 0x81>;
+		clock-names = "pwm\0pclk";
+		#pwm-cells = <0x03>;
+		status = "disabled";
+		luckfox,pwm-pinctrls = <0xd9 0xda 0xdb 0xdc 0xdd 0xde 0xdf 0xe0 0xe1 0xe2 0xe3 0xe4 0xe5 0xe6 0xe7 0xe8 0xe9 0xea 0xeb 0xec 0xed 0xee 0xef 0xf0 0xf1 0xf2 0xf3 0xf4 0xf5 0xf6 0xf7 0xf8>;
+	};
+
+	pwm@ff177000 {
+		compatible = "rockchip,rk3506-pwm\0rockchip,rk3576-pwm";
+		reg = <0xff177000 0x200>;
+		interrupts = <0x00 0x21 0x04>;
+		clocks = <0x02 0x82 0x02 0x81>;
+		clock-names = "pwm\0pclk";
+		#pwm-cells = <0x03>;
+		status = "disabled";
+		luckfox,pwm-pinctrls = <0xf9 0xfa 0xfb 0xfc 0xfd 0xfe 0xff 0x100 0x101 0x102 0x103 0x104 0x105 0x106 0x107 0x108 0x109 0x10a 0x10b 0x10c 0x10d 0x10e 0x10f 0x110 0x111 0x112 0x113 0x114 0x115 0x116 0x117 0x118>;
+	};
+
+	syscon@ff288000 {
+		compatible = "rockchip,rk3506-grf\0syscon\0simple-mfd";
+		reg = <0xff288000 0x4000>;
+		phandle = <0x11a>;
+	};
+
+	usb2-phy@ff2b0000 {
+		compatible = "rockchip,rk3506-usb2phy";
+		reg = <0xff2b0000 0x8000>;
+		clocks = <0x02 0x2a 0x02 0x65>;
+		clock-names = "phyclk\0apb_pclk";
+		#clock-cells = <0x00>;
+		rockchip,usbgrf = <0x11a>;
+		status = "okay";
+
+		otg-port {
+			#phy-cells = <0x00>;
+			interrupts = <0x00 0x4b 0x04 0x00 0x4c 0x04 0x00 0x4d 0x04>;
+			interrupt-names = "otg-bvalid\0otg-id\0linestate";
+			status = "okay";
+			phandle = <0x14d>;
+		};
+
+		host-port {
+			#phy-cells = <0x00>;
+			interrupts = <0x00 0x50 0x04 0x00 0x51 0x04 0x00 0x52 0x04>;
+			interrupt-names = "otg-bvalid\0otg-id\0linestate";
+			status = "okay";
+			phandle = <0x14e>;
+		};
+	};
+
+	mmc@ff480000 {
+		compatible = "rockchip,rk3506-dw-mshc\0rockchip,rk3288-dw-mshc";
+		reg = <0xff480000 0x4000>;
+		interrupts = <0x00 0x56 0x04>;
+		max-frequency = <0x3197500>;
+		bus-width = <0x04>;
+		clocks = <0x02 0xb4 0x02 0xb3>;
+		clock-names = "biu\0ciu";
+		fifo-depth = <0x100>;
+		resets = <0x02 0x117>;
+		reset-names = "reset";
+		status = "okay";
+		mmc-ddr-1_8v;
+		supports-emmc;
+		cap-mmc-highspeed;
+		disable-wp;
+		non-removable;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x131 0x132 0x133 0x134 0x135>;
+		no-sdio;
+		no-mmc;
+		cap-sd-highspeed;
+		cd-gpios = <0x136 0x0e 0x01>;
+		vqmmc-supply = <0x137>;
+		vmmc-supply = <0x137>;
+	};
+
+	spi@ff488000 {
+		compatible = "rockchip,rk3506-fspi\0rockchip,fspi";
+		reg = <0xff488000 0x4000>;
+		interrupts = <0x00 0x55 0x04>;
+		clocks = <0x02 0xb6 0x02 0xb5>;
+		clock-names = "clk_sfc\0hclk_sfc";
+		rockchip,grf = <0x138>;
+		rockchip,max-dll = <0x17f>;
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		status = "okay";
+
+		flash@0 {
+			compatible = "spi-nand";
+			reg = <0x00>;
+			spi-max-frequency = <0x4c4b400>;
+			spi-rx-bus-width = <0x04>;
+			spi-tx-bus-width = <0x01>;
+		};
+	};
+
+	syscon@ff4d8000 {
+		compatible = "rockchip,rk3506-ioc-grf\0syscon";
+		reg = <0xff4d8000 0x8000>;
+		phandle = <0x1cf>;
+	};
+
+	serial@ff4e0000 {
+		compatible = "rockchip,rk3506-uart\0snps,dw-apb-uart";
+		reg = <0xff4e0000 0x100>;
+		interrupts = <0x00 0x27 0x04>;
+		reg-shift = <0x02>;
+		reg-io-width = <0x04>;
+		dmas = <0x12 0x0e 0x00 0x00 0x00 0x00 0x12 0x0f 0x00 0x00 0x00 0x00>;
+		clocks = <0x02 0xd4 0x02 0xd3>;
+		clock-names = "baudclk\0apb_pclk";
+		pinctrl-names = "default";
+		pinctrl-0 = <0x145 0x146 0x147>;
+		status = "disabled";
+	};
+
+	adc@ff4e8000 {
+		compatible = "rockchip,rk3506-saradc\0rockchip,rk3562-saradc";
+		reg = <0xff4e8000 0x8000>;
+		interrupts = <0x00 0x39 0x04>;
+		#io-channel-cells = <0x01>;
+		clocks = <0x02 0xcf 0x02 0xce>;
+		clock-names = "saradc\0apb_pclk";
+		resets = <0x02 0x130>;
+		reset-names = "saradc-apb";
+		status = "okay";
+		vref-supply = <0x148>;
+		phandle = <0x1f5>;
+	};
+
+	otp@ff4f0000 {
+		compatible = "rockchip,rk3506-otp";
+		reg = <0xff4f0000 0x4000>;
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		clocks = <0x02 0xd2 0x02 0xd1 0x02 0xd0>;
+		clock-names = "usr\0sbpi\0apb";
+		resets = <0x02 0x135 0x02 0x134 0x02 0x133>;
+		reset-names = "usr\0sbpi\0apb";
+
+		cpu-code@2 {
+			reg = <0x02 0x02>;
+			phandle = <0x0c>;
+		};
+
+		cpu-version@5 {
+			reg = <0x05 0x01>;
+			bits = <0x03 0x03>;
+			phandle = <0x0b>;
+		};
+
+		id@a {
+			reg = <0x0a 0x10>;
+			phandle = <0x0a>;
+		};
+
+		cpu-leakage@1e {
+			reg = <0x1e 0x01>;
+			phandle = <0x06>;
+		};
+
+		log-leakage@1f {
+			reg = <0x1f 0x01>;
+		};
+
+		cpu-tsadc-trim-l@20 {
+			reg = <0x20 0x01>;
+			phandle = <0x149>;
+		};
+
+		cpu-tsadc-trim-h@21 {
+			reg = <0x21 0x01>;
+			bits = <0x00 0x02>;
+			phandle = <0x14a>;
+		};
+	};
+
+	interrupt-controller@ff581000 {
+		compatible = "arm,gic-400";
+		reg = <0xff581000 0x1000 0xff582000 0x2000 0xff584000 0x2000 0xff586000 0x2000>;
+		interrupts = <0x01 0x09 0x04>;
+		#interrupt-cells = <0x03>;
+		interrupt-controller;
+		#address-cells = <0x00>;
+		phandle = <0x01>;
+	};
+
+	rga@ff610000 {
+		compatible = "rockchip,rga2";
+		reg = <0xff610000 0x1000>;
+		interrupts = <0x00 0x3d 0x04>;
+		interrupt-names = "rga2_irq";
+		clocks = <0x02 0xde 0x02 0xdd 0x02 0xdf>;
+		clock-names = "aclk_rga\0hclk_rga\0clk_rga";
+		status = "okay";
+	};
+
+	tsadc@ff650000 {
+		compatible = "rockchip,rk3506-tsadc";
+		reg = <0xff650000 0x400>;
+		interrupts = <0x00 0x3a 0x04>;
+		clocks = <0x02 0xe6 0x02 0xe5 0x02 0xe7>;
+		clock-names = "tsadc\0apb_pclk\0tsen";
+		assigned-clocks = <0x02 0xe6 0x02 0xe7>;
+		assigned-clock-rates = <0xf4240 0xb71b00>;
+		resets = <0x02 0x15f 0x02 0x15e>;
+		reset-names = "tsadc\0tsadc-apb";
+		#thermal-sensor-cells = <0x01>;
+		rockchip,grf = <0x11a>;
+		rockchip,hw-tshut-temp = <0x1d4c0>;
+		rockchip,hw-tshut-mode = <0x00>;
+		rockchip,hw-tshut-polarity = <0x00>;
+		nvmem-cells = <0x149 0x14a>;
+		nvmem-cell-names = "trim_l\0trim_h";
+		status = "okay";
+		pinctrl-names = "gpio\0otpout";
+		pinctrl-0 = <0x14b>;
+		pinctrl-1 = <0x14c>;
+		phandle = <0x0d>;
+	};
+
+	syscon@ff660000 {
+		compatible = "rockchip,rk3506-ioc1\0syscon";
+		reg = <0xff660000 0x10000>;
+		phandle = <0x1d0>;
+	};
+
+	usb@ff740000 {
+		compatible = "rockchip,rk3506-usb\0rockchip,rk3066-usb\0snps,dwc2";
+		reg = <0xff740000 0x40000>;
+		interrupts = <0x00 0x4a 0x04>;
+		clocks = <0x02 0x5f 0x02 0x60 0x02 0x61>;
+		clock-names = "otg\0pmu\0adp";
+		dr_mode = "peripheral";
+		phys = <0x14d>;
+		phy-names = "usb2-phy";
+		g-np-tx-fifo-size = <0x10>;
+		g-rx-fifo-size = <0x118>;
+		g-tx-fifo-size = <0x100 0x80 0x80 0x40 0x20 0x10>;
+		status = "okay";
+	};
+
+	usb@ff780000 {
+		compatible = "rockchip,rk3506-usb\0rockchip,rk3066-usb\0snps,dwc2";
+		reg = <0xff780000 0x40000>;
+		interrupts = <0x00 0x4f 0x04>;
+		clocks = <0x02 0x62 0x02 0x63 0x02 0x64>;
+		clock-names = "otg\0pmu\0adp";
+		dr_mode = "host";
+		phys = <0x14e>;
+		phy-names = "usb2-phy";
+		g-np-tx-fifo-size = <0x10>;
+		g-rx-fifo-size = <0x118>;
+		g-tx-fifo-size = <0x100 0x80 0x80 0x40 0x20 0x10>;
+		status = "okay";
+	};
+
+	arm-debug@ff810000 {
+		compatible = "rockchip,debug";
+		reg = <0xff810000 0x1000 0xff812000 0x1000 0xff814000 0x1000>;
+	};
+
+	syscon@ff910000 {
+		compatible = "rockchip,rk3506-grf-pmu\0syscon\0simple-mfd";
+		reg = <0xff910000 0x4000>;
+		phandle = <0x138>;
+
+		reboot-mode {
+			compatible = "syscon-reboot-mode";
+			offset = <0x200>;
+			mode-bootloader = <0x5242c301>;
+			mode-charge = <0x5242c30b>;
+			mode-fastboot = <0x5242c309>;
+			mode-loader = <0x5242c301>;
+			mode-normal = <0x5242c300>;
+			mode-recovery = <0x5242c303>;
+			mode-ums = <0x5242c30c>;
+			mode-panic = <0x5242c307>;
+			mode-watchdog = <0x5242c308>;
+		};
+	};
+
+	pwm@ff930000 {
+		compatible = "rockchip,rk3506-pwm\0rockchip,rk3576-pwm";
+		reg = <0xff930000 0x200>;
+		interrupts = <0x00 0x16 0x04>;
+		clocks = <0x02 0x10b 0x02 0x10a 0x02 0x10c>;
+		clock-names = "pwm\0pclk\0osc";
+		#pwm-cells = <0x03>;
+		status = "disabled";
+		luckfox,pwm-pinctrls = <0x14f 0x150 0x151 0x152 0x153 0x154 0x155 0x156 0x157 0x158 0x159 0x15a 0x15b 0x15c 0x15d 0x15e 0x15f 0x160 0x161 0x162 0x163 0x164 0x165 0x166 0x167 0x168 0x169 0x16a 0x16b 0x16c 0x16d 0x16e>;
+	};
+
+	pwm@ff931000 {
+		compatible = "rockchip,rk3506-pwm\0rockchip,rk3576-pwm";
+		reg = <0xff931000 0x200>;
+		interrupts = <0x00 0x17 0x04>;
+		clocks = <0x02 0x10b 0x02 0x10a 0x02 0x10c>;
+		clock-names = "pwm\0pclk\0osc";
+		#pwm-cells = <0x03>;
+		status = "disabled";
+		luckfox,pwm-pinctrls = <0x16f 0x170 0x171 0x172 0x173 0x174 0x175 0x176 0x177 0x178 0x179 0x17a 0x17b 0x17c 0x17d 0x17e 0x17f 0x180 0x181 0x182 0x183 0x184 0x185 0x186 0x187 0x188 0x189 0x18a 0x18b 0x18c 0x18d 0x18e>;
+	};
+
+	pwm@ff932000 {
+		compatible = "rockchip,rk3506-pwm\0rockchip,rk3576-pwm";
+		reg = <0xff932000 0x200>;
+		interrupts = <0x00 0x18 0x04>;
+		clocks = <0x02 0x10b 0x02 0x10a 0x02 0x10c>;
+		clock-names = "pwm\0pclk\0osc";
+		#pwm-cells = <0x03>;
+		status = "okay";
+		pinctrl-names = "active";
+		pinctrl-0 = <0x18f>;
+		luckfox,pwm-pinctrls = <0x190 0x191 0x192 0x193 0x194 0x195 0x196 0x197 0x198 0x199 0x19a 0x19b 0x19c 0x19d 0x19e 0x18f 0x19f 0x1a0 0x1a1 0x1a2 0x1a3 0x1a4 0x1a5 0x1a6 0x1a7 0x1a8 0x1a9 0x1aa 0x1ab 0x1ac 0x1ad 0x1ae>;
+		phandle = <0x1f4>;
+	};
+
+	pwm@ff933000 {
+		compatible = "rockchip,rk3506-pwm\0rockchip,rk3576-pwm";
+		reg = <0xff933000 0x200>;
+		interrupts = <0x00 0x19 0x04>;
+		clocks = <0x02 0x10b 0x02 0x10a 0x02 0x10c>;
+		clock-names = "pwm\0pclk\0osc";
+		#pwm-cells = <0x03>;
+		status = "disabled";
+		luckfox,pwm-pinctrls = <0x1af 0x1b0 0x1b1 0x1b2 0x1b3 0x1b4 0x1b5 0x1b6 0x1b7 0x1b8 0x1b9 0x1ba 0x1bb 0x1bc 0x1bd 0x1be 0x1bf 0x1c0 0x1c1 0x1c2 0x1c3 0x1c4 0x1c5 0x1c6 0x1c7 0x1c8 0x1c9 0x1ca 0x1cb 0x1cc 0x1cd 0x1ce>;
+	};
+
+	syscon@ff950000 {
+		compatible = "rockchip,rk3506-ioc-pmu\0syscon";
+		reg = <0xff950000 0x10000>;
+		phandle = <0x1d1>;
+	};
+
+	clock-controller@ff9a0000 {
+		compatible = "rockchip,rk3506-cru";
+		reg = <0xff9a0000 0x20000>;
+		rockchip,grf = <0x11a>;
+		#clock-cells = <0x01>;
+		#reset-cells = <0x01>;
+		assigned-clocks = <0x02 0x23 0x02 0x24>;
+		assigned-clock-rates = <0x5b8d800 0x7a12000>;
+		phandle = <0x02>;
+	};
+
+	pinctrl {
+		compatible = "rockchip,rk3506-pinctrl";
+		rockchip,grf = <0x1cf>;
+		rockchip,ioc1 = <0x1d0>;
+		rockchip,pmu = <0x1d1>;
+		rockchip,rmio = <0x138>;
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		ranges;
+		phandle = <0x1d2>;
+
+		gpio@ff940000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0xff940000 0x200>;
+			interrupts = <0x00 0x00 0x04>;
+			clocks = <0x02 0x103 0x02 0x104>;
+			gpio-controller;
+			#gpio-cells = <0x02>;
+			gpio-ranges = <0x1d2 0x00 0x00 0x20>;
+			interrupt-controller;
+			#interrupt-cells = <0x02>;
+		};
+
+		gpio@ff870000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0xff870000 0x200>;
+			interrupts = <0x00 0x04 0x04>;
+			clocks = <0x02 0x35 0x02 0x36>;
+			gpio-controller;
+			#gpio-cells = <0x02>;
+			gpio-ranges = <0x1d2 0x00 0x20 0x20>;
+			interrupt-controller;
+			#interrupt-cells = <0x02>;
+			phandle = <0x136>;
+		};
+
+		gpio@ff1c0000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0xff1c0000 0x200>;
+			interrupts = <0x00 0x08 0x04>;
+			clocks = <0x02 0x8b 0x02 0x8c>;
+			gpio-controller;
+			#gpio-cells = <0x02>;
+			gpio-ranges = <0x1d2 0x00 0x40 0x20>;
+			interrupt-controller;
+			#interrupt-cells = <0x02>;
+		};
+
+		gpio@ff1d0000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0xff1d0000 0x200>;
+			interrupts = <0x00 0x0c 0x04>;
+			clocks = <0x02 0x8d 0x02 0x8e>;
+			gpio-controller;
+			#gpio-cells = <0x02>;
+			gpio-ranges = <0x1d2 0x00 0x60 0x20>;
+			interrupt-controller;
+			#interrupt-cells = <0x02>;
+		};
+
+		gpio@ff1e0000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0xff1e0000 0x200>;
+			interrupts = <0x00 0x10 0x04>;
+			clocks = <0x02 0x8f 0x02 0x90>;
+			gpio-controller;
+			#gpio-cells = <0x02>;
+			gpio-ranges = <0x1d2 0x00 0x80 0x20>;
+			interrupt-controller;
+			#interrupt-cells = <0x02>;
+		};
+
+		pcfg-pull-up {
+			bias-pull-up;
+			phandle = <0x1d5>;
+		};
+
+		pcfg-pull-down {
+			bias-pull-down;
+			phandle = <0x1d4>;
+		};
+
+		pcfg-pull-none {
+			bias-disable;
+			phandle = <0x1d3>;
+		};
+
+		pcfg-pull-none-drv-level-0 {
+			bias-disable;
+			drive-strength = <0x00>;
+			phandle = <0x1d8>;
+		};
+
+		pcfg-pull-none-drv-level-1 {
+			bias-disable;
+			drive-strength = <0x01>;
+			phandle = <0x1da>;
+		};
+
+		pcfg-pull-none-drv-level-3 {
+			bias-disable;
+			drive-strength = <0x03>;
+			phandle = <0x1d6>;
+		};
+
+		pcfg-pull-none-drv-level-4 {
+			bias-disable;
+			drive-strength = <0x04>;
+			phandle = <0x1d7>;
+		};
+
+		pcfg-input-enable-pull-down {
+			input-enable;
+			bias-pull-down;
+			phandle = <0x1d9>;
+		};
+
+		dsm_aud {
+
+			dsm-audm0-pins {
+				rockchip,pins = <0x01 0x18 0x04 0x1d3 0x01 0x19 0x04 0x1d3 0x01 0x11 0x04 0x1d3 0x01 0x12 0x04 0x1d3>;
+				phandle = <0x142>;
+			};
+
+			dsm-audm1-pins {
+				rockchip,pins = <0x02 0x0e 0x02 0x1d3 0x02 0x0f 0x02 0x1d3 0x02 0x0c 0x02 0x1d3 0x02 0x0d 0x02 0x1d3>;
+				phandle = <0x144>;
+			};
+
+			dsm-audm0-iodown-pins {
+				rockchip,pins = <0x01 0x18 0x00 0x1d4 0x01 0x19 0x00 0x1d4 0x01 0x11 0x00 0x1d4 0x01 0x12 0x00 0x1d4>;
+				phandle = <0x141>;
+			};
+
+			dsm-audm1-iodown-pins {
+				rockchip,pins = <0x02 0x0e 0x00 0x1d4 0x02 0x0f 0x00 0x1d4 0x02 0x0c 0x00 0x1d4 0x02 0x0d 0x00 0x1d4>;
+				phandle = <0x143>;
+			};
+		};
+
+		dsmc {
+
+			dsmc-int-pins {
+				rockchip,pins = <0x01 0x01 0x04 0x1d4 0x01 0x10 0x04 0x1d4>;
+				phandle = <0x1f2>;
+			};
+
+			dsmc-clk-pins {
+				rockchip,pins = <0x01 0x01 0x02 0x1d5 0x01 0x10 0x02 0x1d5>;
+				phandle = <0x1f0>;
+			};
+
+			dsmc-csn-pins {
+				rockchip,pins = <0x01 0x0e 0x02 0x1d5 0x01 0x09 0x02 0x1d5 0x01 0x1a 0x02 0x1d5 0x01 0x1b 0x02 0x1d5>;
+				phandle = <0x1f1>;
+			};
+
+			dsmc-bus16-pins {
+				rockchip,pins = <0x01 0x00 0x02 0x1d4 0x01 0x03 0x02 0x1d4 0x01 0x04 0x02 0x1d4 0x01 0x05 0x02 0x1d4 0x01 0x06 0x02 0x1d4 0x01 0x07 0x02 0x1d4 0x01 0x08 0x02 0x1d4 0x01 0x0c 0x02 0x1d4 0x01 0x0d 0x02 0x1d4 0x01 0x11 0x02 0x1d4 0x01 0x12 0x02 0x1d4 0x01 0x13 0x02 0x1d4 0x01 0x14 0x02 0x1d4 0x01 0x15 0x02 0x1d4 0x01 0x16 0x02 0x1d4 0x01 0x17 0x02 0x1d4 0x01 0x18 0x02 0x1d4 0x01 0x02 0x02 0x1d4 0x01 0x19 0x02 0x1d4 0x01 0x0a 0x02 0x1d4 0x01 0x0b 0x02 0x1d4 0x01 0x0f 0x02 0x1d4>;
+				phandle = <0x1ef>;
+			};
+
+			dsmc-csn-pull-pins {
+				rockchip,pins = <0x01 0x0e 0x00 0x1d5 0x01 0x09 0x00 0x1d5 0x01 0x1a 0x00 0x1d5 0x01 0x1b 0x00 0x1d5>;
+				phandle = <0x1ee>;
+			};
+		};
+
+		dsmc_slv {
+
+			dsmc-slv-csn0-pins {
+				rockchip,pins = <0x01 0x1a 0x08 0x1d5>;
+				phandle = <0x1ed>;
+			};
+
+			dsmc-slv-bus8-pins {
+				rockchip,pins = <0x01 0x10 0x08 0x1d4 0x01 0x12 0x08 0x1d4 0x01 0x13 0x08 0x1d4 0x01 0x14 0x08 0x1d4 0x01 0x15 0x08 0x1d4 0x01 0x16 0x08 0x1d4 0x01 0x17 0x08 0x1d4 0x01 0x18 0x08 0x1d4 0x01 0x19 0x08 0x1d4 0x01 0x11 0x08 0x1d4 0x01 0x01 0x08 0x1d4 0x01 0x1b 0x08 0x1d4>;
+				phandle = <0x1ec>;
+			};
+
+			dsmc-slv-csn0-pull-pins {
+				rockchip,pins = <0x01 0x1a 0x00 0x1d5>;
+				phandle = <0x1eb>;
+			};
+		};
+
+		sai0 {
+
+			sai0-lrck-pins {
+				rockchip,pins = <0x00 0x00 0x01 0x1d3>;
+				phandle = <0x11b>;
+			};
+
+			sai0-sclk-pins {
+				rockchip,pins = <0x00 0x01 0x01 0x1d3>;
+				phandle = <0x11c>;
+			};
+
+			sai0-sdi0-pins {
+				rockchip,pins = <0x00 0x04 0x01 0x1d3>;
+				phandle = <0x11d>;
+			};
+
+			sai0-sdi1-pins {
+				rockchip,pins = <0x00 0x05 0x01 0x1d3>;
+				phandle = <0x11e>;
+			};
+
+			sai0-sdi2-pins {
+				rockchip,pins = <0x00 0x06 0x01 0x1d3>;
+				phandle = <0x11f>;
+			};
+
+			sai0-sdi3-pins {
+				rockchip,pins = <0x00 0x07 0x01 0x1d3>;
+				phandle = <0x120>;
+			};
+
+			sai0-sdo-pins {
+				rockchip,pins = <0x00 0x03 0x01 0x1d3>;
+				phandle = <0x121>;
+			};
+		};
+
+		sai1 {
+
+			sai1-lrck-pins {
+				rockchip,pins = <0x00 0x0a 0x01 0x1d3>;
+				phandle = <0x122>;
+			};
+
+			sai1-sclk-pins {
+				rockchip,pins = <0x00 0x09 0x01 0x1d3>;
+				phandle = <0x123>;
+			};
+
+			sai1-sdo0-pins {
+				rockchip,pins = <0x00 0x0c 0x01 0x1d3>;
+				phandle = <0x125>;
+			};
+
+			sai1-sdo1-pins {
+				rockchip,pins = <0x00 0x0d 0x01 0x1d3>;
+				phandle = <0x126>;
+			};
+
+			sai1-sdo2-pins {
+				rockchip,pins = <0x00 0x0e 0x01 0x1d3>;
+				phandle = <0x127>;
+			};
+
+			sai1-sdo3-pins {
+				rockchip,pins = <0x00 0x0f 0x01 0x1d3>;
+				phandle = <0x128>;
+			};
+
+			sai1-sdi-pins {
+				rockchip,pins = <0x00 0x0b 0x01 0x1d3>;
+				phandle = <0x124>;
+			};
+		};
+
+		sai2 {
+
+			sai2m0-lrck-pins {
+				rockchip,pins = <0x03 0x09 0x01 0x1d3>;
+				phandle = <0x139>;
+			};
+
+			sai2m0-sclk-pins {
+				rockchip,pins = <0x03 0x07 0x01 0x1d3>;
+				phandle = <0x13a>;
+			};
+
+			sai2m0-sdi-pins {
+				rockchip,pins = <0x03 0x06 0x01 0x1d3>;
+				phandle = <0x13b>;
+			};
+
+			sai2m0-sdo-pins {
+				rockchip,pins = <0x03 0x08 0x01 0x1d3>;
+				phandle = <0x13c>;
+			};
+		};
+
+		sai3 {
+
+			sai3-lrck-pins {
+				rockchip,pins = <0x02 0x0d 0x03 0x1d3>;
+				phandle = <0x13d>;
+			};
+
+			sai3-sclk-pins {
+				rockchip,pins = <0x02 0x0c 0x03 0x1d3>;
+				phandle = <0x13e>;
+			};
+
+			sai3-sdi-pins {
+				rockchip,pins = <0x02 0x0e 0x03 0x1d3>;
+				phandle = <0x13f>;
+			};
+
+			sai3-sdo-pins {
+				rockchip,pins = <0x02 0x0f 0x03 0x1d3>;
+				phandle = <0x140>;
+			};
+		};
+
+		sdmmc {
+
+			sdmmc-bus4-pins {
+				rockchip,pins = <0x03 0x02 0x01 0x1d5 0x03 0x03 0x01 0x1d5 0x03 0x04 0x01 0x1d5 0x03 0x05 0x01 0x1d5>;
+				phandle = <0x133>;
+			};
+
+			sdmmc-clk-pins {
+				rockchip,pins = <0x03 0x00 0x01 0x1d3>;
+				phandle = <0x131>;
+			};
+
+			sdmmc-cmd-pins {
+				rockchip,pins = <0x03 0x01 0x01 0x1d5>;
+				phandle = <0x132>;
+			};
+
+			sdmmc-pwren {
+				rockchip,pins = <0x01 0x0f 0x00 0x1d4>;
+				phandle = <0x135>;
+			};
+
+			sdmmc-det {
+				rockchip,pins = <0x01 0x0e 0x00 0x1d5>;
+				phandle = <0x134>;
+			};
+		};
+
+		spi0 {
+
+			spi0-clk-pins {
+				rockchip,pins = <0x00 0x10 0x02 0x1d6 0x00 0x12 0x02 0x1d6 0x00 0x11 0x02 0x1d6>;
+				phandle = <0x15>;
+			};
+
+			spi0-csn0-pins {
+				rockchip,pins = <0x00 0x13 0x02 0x1d6>;
+				phandle = <0x13>;
+			};
+
+			spi0-csn1-pins {
+				rockchip,pins = <0x00 0x0f 0x02 0x1d6>;
+				phandle = <0x14>;
+			};
+		};
+
+		spi1 {
+
+			spi1-clk-pins {
+				rockchip,pins = <0x00 0x08 0x02 0x1d6 0x00 0x0a 0x02 0x1d6 0x00 0x09 0x02 0x1d6>;
+				phandle = <0x18>;
+			};
+
+			spi1-csn0-pins {
+				rockchip,pins = <0x00 0x0e 0x02 0x1d6>;
+				phandle = <0x16>;
+			};
+
+			spi1-csn1-pins {
+				rockchip,pins = <0x00 0x07 0x02 0x1d6>;
+				phandle = <0x17>;
+			};
+		};
+
+		uart0 {
+
+			uart0-xfer-pins {
+				rockchip,pins = <0x00 0x17 0x01 0x1d5 0x00 0x16 0x01 0x1d5>;
+				phandle = <0x11>;
+			};
+		};
+
+		uart5 {
+
+			uart5m0-xfer-pins {
+				rockchip,pins = <0x03 0x0b 0x01 0x1d5 0x03 0x0c 0x01 0x1d5>;
+				phandle = <0x145>;
+			};
+
+			uart5m0-ctsn-pins {
+				rockchip,pins = <0x03 0x0a 0x01 0x1d3>;
+				phandle = <0x146>;
+			};
+
+			uart5m0-rtsn-pins {
+				rockchip,pins = <0x03 0x0d 0x01 0x1d3>;
+				phandle = <0x147>;
+			};
+		};
+
+		rm_io0 {
+
+			rm-io0-i2c2-sda {
+				rockchip,pins = <0x00 0x00 0x23 0x1d5>;
+				phandle = <0x0f>;
+			};
+
+			rm-io0-pdm-clk0 {
+				rockchip,pins = <0x00 0x00 0x24 0x1d3>;
+				phandle = <0x129>;
+			};
+
+			rm-io0-pdm-sdi0 {
+				rockchip,pins = <0x00 0x00 0x25 0x1d3>;
+				phandle = <0x12b>;
+			};
+
+			rm-io0-pdm-sdi1 {
+				rockchip,pins = <0x00 0x00 0x26 0x1d3>;
+				phandle = <0x12c>;
+			};
+
+			rm-io0-pdm-sdi2 {
+				rockchip,pins = <0x00 0x00 0x27 0x1d3>;
+				phandle = <0x12d>;
+			};
+
+			rm-io0-pdm-sdi3 {
+				rockchip,pins = <0x00 0x00 0x28 0x1d3>;
+				phandle = <0x12e>;
+			};
+
+			rm-io0-pwm0-ch0 {
+				rockchip,pins = <0x00 0x00 0x2d 0x1da>;
+				phandle = <0x14f>;
+			};
+
+			rm-io0-pwm0-ch1 {
+				rockchip,pins = <0x00 0x00 0x2e 0x1da>;
+				phandle = <0x16f>;
+			};
+
+			rm-io0-pwm0-ch2 {
+				rockchip,pins = <0x00 0x00 0x2f 0x1da>;
+				phandle = <0x190>;
+			};
+
+			rm-io0-pwm0-ch3 {
+				rockchip,pins = <0x00 0x00 0x30 0x1da>;
+				phandle = <0x1af>;
+			};
+
+			rm-io0-pwm1-ch0 {
+				rockchip,pins = <0x00 0x00 0x31 0x1da>;
+				phandle = <0x19>;
+			};
+
+			rm-io0-pwm1-ch1 {
+				rockchip,pins = <0x00 0x00 0x32 0x1da>;
+				phandle = <0x39>;
+			};
+
+			rm-io0-pwm1-ch2 {
+				rockchip,pins = <0x00 0x00 0x33 0x1da>;
+				phandle = <0x59>;
+			};
+
+			rm-io0-pwm1-ch3 {
+				rockchip,pins = <0x00 0x00 0x34 0x1da>;
+				phandle = <0x79>;
+			};
+
+			rm-io0-pwm1-ch4 {
+				rockchip,pins = <0x00 0x00 0x35 0x1da>;
+				phandle = <0x99>;
+			};
+
+			rm-io0-pwm1-ch5 {
+				rockchip,pins = <0x00 0x00 0x36 0x1da>;
+				phandle = <0xb9>;
+			};
+
+			rm-io0-pwm1-ch6 {
+				rockchip,pins = <0x00 0x00 0x37 0x1da>;
+				phandle = <0xd9>;
+			};
+
+			rm-io0-pwm1-ch7 {
+				rockchip,pins = <0x00 0x00 0x38 0x1da>;
+				phandle = <0xf9>;
+			};
+
+			rm-io0-spdif-tx {
+				rockchip,pins = <0x00 0x00 0x5f 0x1d3>;
+				phandle = <0x12f>;
+			};
+
+			rm-io0-spdif-rx {
+				rockchip,pins = <0x00 0x00 0x60 0x1d3>;
+				phandle = <0x130>;
+			};
+
+			rm-io0-pdm-clk1 {
+				rockchip,pins = <0x00 0x00 0x6d 0x1d3>;
+				phandle = <0x12a>;
+			};
+		};
+
+		rm_io1 {
+
+			rm-io1-i2c2-scl {
+				rockchip,pins = <0x00 0x01 0x22 0x1d5>;
+				phandle = <0x0e>;
+			};
+
+			rm-io1-pwm0-ch0 {
+				rockchip,pins = <0x00 0x01 0x2d 0x1da>;
+				phandle = <0x150>;
+			};
+
+			rm-io1-pwm0-ch1 {
+				rockchip,pins = <0x00 0x01 0x2e 0x1da>;
+				phandle = <0x170>;
+			};
+
+			rm-io1-pwm0-ch2 {
+				rockchip,pins = <0x00 0x01 0x2f 0x1da>;
+				phandle = <0x191>;
+			};
+
+			rm-io1-pwm0-ch3 {
+				rockchip,pins = <0x00 0x01 0x30 0x1da>;
+				phandle = <0x1b0>;
+			};
+
+			rm-io1-pwm1-ch0 {
+				rockchip,pins = <0x00 0x01 0x31 0x1da>;
+				phandle = <0x1a>;
+			};
+
+			rm-io1-pwm1-ch1 {
+				rockchip,pins = <0x00 0x01 0x32 0x1da>;
+				phandle = <0x3a>;
+			};
+
+			rm-io1-pwm1-ch2 {
+				rockchip,pins = <0x00 0x01 0x33 0x1da>;
+				phandle = <0x5a>;
+			};
+
+			rm-io1-pwm1-ch3 {
+				rockchip,pins = <0x00 0x01 0x34 0x1da>;
+				phandle = <0x7a>;
+			};
+
+			rm-io1-pwm1-ch4 {
+				rockchip,pins = <0x00 0x01 0x35 0x1da>;
+				phandle = <0x9a>;
+			};
+
+			rm-io1-pwm1-ch5 {
+				rockchip,pins = <0x00 0x01 0x36 0x1da>;
+				phandle = <0xba>;
+			};
+
+			rm-io1-pwm1-ch6 {
+				rockchip,pins = <0x00 0x01 0x37 0x1da>;
+				phandle = <0xda>;
+			};
+
+			rm-io1-pwm1-ch7 {
+				rockchip,pins = <0x00 0x01 0x38 0x1da>;
+				phandle = <0xfa>;
+			};
+		};
+
+		rm_io2 {
+
+			rm-io2-pwm0-ch0 {
+				rockchip,pins = <0x00 0x02 0x2d 0x1da>;
+				phandle = <0x151>;
+			};
+
+			rm-io2-pwm0-ch1 {
+				rockchip,pins = <0x00 0x02 0x2e 0x1da>;
+				phandle = <0x171>;
+			};
+
+			rm-io2-pwm0-ch2 {
+				rockchip,pins = <0x00 0x02 0x2f 0x1da>;
+				phandle = <0x192>;
+			};
+
+			rm-io2-pwm0-ch3 {
+				rockchip,pins = <0x00 0x02 0x30 0x1da>;
+				phandle = <0x1b1>;
+			};
+
+			rm-io2-pwm1-ch0 {
+				rockchip,pins = <0x00 0x02 0x31 0x1da>;
+				phandle = <0x1b>;
+			};
+
+			rm-io2-pwm1-ch1 {
+				rockchip,pins = <0x00 0x02 0x32 0x1da>;
+				phandle = <0x3b>;
+			};
+
+			rm-io2-pwm1-ch2 {
+				rockchip,pins = <0x00 0x02 0x33 0x1da>;
+				phandle = <0x5b>;
+			};
+
+			rm-io2-pwm1-ch3 {
+				rockchip,pins = <0x00 0x02 0x34 0x1da>;
+				phandle = <0x7b>;
+			};
+
+			rm-io2-pwm1-ch4 {
+				rockchip,pins = <0x00 0x02 0x35 0x1da>;
+				phandle = <0x9b>;
+			};
+
+			rm-io2-pwm1-ch5 {
+				rockchip,pins = <0x00 0x02 0x36 0x1da>;
+				phandle = <0xbb>;
+			};
+
+			rm-io2-pwm1-ch6 {
+				rockchip,pins = <0x00 0x02 0x37 0x1da>;
+				phandle = <0xdb>;
+			};
+
+			rm-io2-pwm1-ch7 {
+				rockchip,pins = <0x00 0x02 0x38 0x1da>;
+				phandle = <0xfb>;
+			};
+		};
+
+		rm_io3 {
+
+			rm-io3-pwm0-ch0 {
+				rockchip,pins = <0x00 0x03 0x2d 0x1da>;
+				phandle = <0x152>;
+			};
+
+			rm-io3-pwm0-ch1 {
+				rockchip,pins = <0x00 0x03 0x2e 0x1da>;
+				phandle = <0x172>;
+			};
+
+			rm-io3-pwm0-ch2 {
+				rockchip,pins = <0x00 0x03 0x2f 0x1da>;
+				phandle = <0x193>;
+			};
+
+			rm-io3-pwm0-ch3 {
+				rockchip,pins = <0x00 0x03 0x30 0x1da>;
+				phandle = <0x1b2>;
+			};
+
+			rm-io3-pwm1-ch0 {
+				rockchip,pins = <0x00 0x03 0x31 0x1da>;
+				phandle = <0x1c>;
+			};
+
+			rm-io3-pwm1-ch1 {
+				rockchip,pins = <0x00 0x03 0x32 0x1da>;
+				phandle = <0x3c>;
+			};
+
+			rm-io3-pwm1-ch2 {
+				rockchip,pins = <0x00 0x03 0x33 0x1da>;
+				phandle = <0x5c>;
+			};
+
+			rm-io3-pwm1-ch3 {
+				rockchip,pins = <0x00 0x03 0x34 0x1da>;
+				phandle = <0x7c>;
+			};
+
+			rm-io3-pwm1-ch4 {
+				rockchip,pins = <0x00 0x03 0x35 0x1da>;
+				phandle = <0x9c>;
+			};
+
+			rm-io3-pwm1-ch5 {
+				rockchip,pins = <0x00 0x03 0x36 0x1da>;
+				phandle = <0xbc>;
+			};
+
+			rm-io3-pwm1-ch6 {
+				rockchip,pins = <0x00 0x03 0x37 0x1da>;
+				phandle = <0xdc>;
+			};
+
+			rm-io3-pwm1-ch7 {
+				rockchip,pins = <0x00 0x03 0x38 0x1da>;
+				phandle = <0xfc>;
+			};
+		};
+
+		rm_io4 {
+
+			rm-io4-pwm0-ch0 {
+				rockchip,pins = <0x00 0x04 0x2d 0x1da>;
+				phandle = <0x153>;
+			};
+
+			rm-io4-pwm0-ch1 {
+				rockchip,pins = <0x00 0x04 0x2e 0x1da>;
+				phandle = <0x173>;
+			};
+
+			rm-io4-pwm0-ch2 {
+				rockchip,pins = <0x00 0x04 0x2f 0x1da>;
+				phandle = <0x194>;
+			};
+
+			rm-io4-pwm0-ch3 {
+				rockchip,pins = <0x00 0x04 0x30 0x1da>;
+				phandle = <0x1b3>;
+			};
+
+			rm-io4-pwm1-ch0 {
+				rockchip,pins = <0x00 0x04 0x31 0x1da>;
+				phandle = <0x1d>;
+			};
+
+			rm-io4-pwm1-ch1 {
+				rockchip,pins = <0x00 0x04 0x32 0x1da>;
+				phandle = <0x3d>;
+			};
+
+			rm-io4-pwm1-ch2 {
+				rockchip,pins = <0x00 0x04 0x33 0x1da>;
+				phandle = <0x5d>;
+			};
+
+			rm-io4-pwm1-ch3 {
+				rockchip,pins = <0x00 0x04 0x34 0x1da>;
+				phandle = <0x7d>;
+			};
+
+			rm-io4-pwm1-ch4 {
+				rockchip,pins = <0x00 0x04 0x35 0x1da>;
+				phandle = <0x9d>;
+			};
+
+			rm-io4-pwm1-ch5 {
+				rockchip,pins = <0x00 0x04 0x36 0x1da>;
+				phandle = <0xbd>;
+			};
+
+			rm-io4-pwm1-ch6 {
+				rockchip,pins = <0x00 0x04 0x37 0x1da>;
+				phandle = <0xdd>;
+			};
+
+			rm-io4-pwm1-ch7 {
+				rockchip,pins = <0x00 0x04 0x38 0x1da>;
+				phandle = <0xfd>;
+			};
+		};
+
+		rm_io5 {
+
+			rm-io5-pwm0-ch0 {
+				rockchip,pins = <0x00 0x05 0x2d 0x1da>;
+				phandle = <0x154>;
+			};
+
+			rm-io5-pwm0-ch1 {
+				rockchip,pins = <0x00 0x05 0x2e 0x1da>;
+				phandle = <0x174>;
+			};
+
+			rm-io5-pwm0-ch2 {
+				rockchip,pins = <0x00 0x05 0x2f 0x1da>;
+				phandle = <0x195>;
+			};
+
+			rm-io5-pwm0-ch3 {
+				rockchip,pins = <0x00 0x05 0x30 0x1da>;
+				phandle = <0x1b4>;
+			};
+
+			rm-io5-pwm1-ch0 {
+				rockchip,pins = <0x00 0x05 0x31 0x1da>;
+				phandle = <0x1e>;
+			};
+
+			rm-io5-pwm1-ch1 {
+				rockchip,pins = <0x00 0x05 0x32 0x1da>;
+				phandle = <0x3e>;
+			};
+
+			rm-io5-pwm1-ch2 {
+				rockchip,pins = <0x00 0x05 0x33 0x1da>;
+				phandle = <0x5e>;
+			};
+
+			rm-io5-pwm1-ch3 {
+				rockchip,pins = <0x00 0x05 0x34 0x1da>;
+				phandle = <0x7e>;
+			};
+
+			rm-io5-pwm1-ch4 {
+				rockchip,pins = <0x00 0x05 0x35 0x1da>;
+				phandle = <0x9e>;
+			};
+
+			rm-io5-pwm1-ch5 {
+				rockchip,pins = <0x00 0x05 0x36 0x1da>;
+				phandle = <0xbe>;
+			};
+
+			rm-io5-pwm1-ch6 {
+				rockchip,pins = <0x00 0x05 0x37 0x1da>;
+				phandle = <0xde>;
+			};
+
+			rm-io5-pwm1-ch7 {
+				rockchip,pins = <0x00 0x05 0x38 0x1da>;
+				phandle = <0xfe>;
+			};
+		};
+
+		rm_io6 {
+
+			rm-io6-pwm0-ch0 {
+				rockchip,pins = <0x00 0x06 0x2d 0x1da>;
+				phandle = <0x155>;
+			};
+
+			rm-io6-pwm0-ch1 {
+				rockchip,pins = <0x00 0x06 0x2e 0x1da>;
+				phandle = <0x175>;
+			};
+
+			rm-io6-pwm0-ch2 {
+				rockchip,pins = <0x00 0x06 0x2f 0x1da>;
+				phandle = <0x196>;
+			};
+
+			rm-io6-pwm0-ch3 {
+				rockchip,pins = <0x00 0x06 0x30 0x1da>;
+				phandle = <0x1b5>;
+			};
+
+			rm-io6-pwm1-ch0 {
+				rockchip,pins = <0x00 0x06 0x31 0x1da>;
+				phandle = <0x1f>;
+			};
+
+			rm-io6-pwm1-ch1 {
+				rockchip,pins = <0x00 0x06 0x32 0x1da>;
+				phandle = <0x3f>;
+			};
+
+			rm-io6-pwm1-ch2 {
+				rockchip,pins = <0x00 0x06 0x33 0x1da>;
+				phandle = <0x5f>;
+			};
+
+			rm-io6-pwm1-ch3 {
+				rockchip,pins = <0x00 0x06 0x34 0x1da>;
+				phandle = <0x7f>;
+			};
+
+			rm-io6-pwm1-ch4 {
+				rockchip,pins = <0x00 0x06 0x35 0x1da>;
+				phandle = <0x9f>;
+			};
+
+			rm-io6-pwm1-ch5 {
+				rockchip,pins = <0x00 0x06 0x36 0x1da>;
+				phandle = <0xbf>;
+			};
+
+			rm-io6-pwm1-ch6 {
+				rockchip,pins = <0x00 0x06 0x37 0x1da>;
+				phandle = <0xdf>;
+			};
+
+			rm-io6-pwm1-ch7 {
+				rockchip,pins = <0x00 0x06 0x38 0x1da>;
+				phandle = <0xff>;
+			};
+		};
+
+		rm_io7 {
+
+			rm-io7-pwm0-ch0 {
+				rockchip,pins = <0x00 0x07 0x2d 0x1da>;
+				phandle = <0x156>;
+			};
+
+			rm-io7-pwm0-ch1 {
+				rockchip,pins = <0x00 0x07 0x2e 0x1da>;
+				phandle = <0x176>;
+			};
+
+			rm-io7-pwm0-ch2 {
+				rockchip,pins = <0x00 0x07 0x2f 0x1da>;
+				phandle = <0x197>;
+			};
+
+			rm-io7-pwm0-ch3 {
+				rockchip,pins = <0x00 0x07 0x30 0x1da>;
+				phandle = <0x1b6>;
+			};
+
+			rm-io7-pwm1-ch0 {
+				rockchip,pins = <0x00 0x07 0x31 0x1da>;
+				phandle = <0x20>;
+			};
+
+			rm-io7-pwm1-ch1 {
+				rockchip,pins = <0x00 0x07 0x32 0x1da>;
+				phandle = <0x40>;
+			};
+
+			rm-io7-pwm1-ch2 {
+				rockchip,pins = <0x00 0x07 0x33 0x1da>;
+				phandle = <0x60>;
+			};
+
+			rm-io7-pwm1-ch3 {
+				rockchip,pins = <0x00 0x07 0x34 0x1da>;
+				phandle = <0x80>;
+			};
+
+			rm-io7-pwm1-ch4 {
+				rockchip,pins = <0x00 0x07 0x35 0x1da>;
+				phandle = <0xa0>;
+			};
+
+			rm-io7-pwm1-ch5 {
+				rockchip,pins = <0x00 0x07 0x36 0x1da>;
+				phandle = <0xc0>;
+			};
+
+			rm-io7-pwm1-ch6 {
+				rockchip,pins = <0x00 0x07 0x37 0x1da>;
+				phandle = <0xe0>;
+			};
+
+			rm-io7-pwm1-ch7 {
+				rockchip,pins = <0x00 0x07 0x38 0x1da>;
+				phandle = <0x100>;
+			};
+		};
+
+		rm_io8 {
+
+			rm-io8-pwm0-ch0 {
+				rockchip,pins = <0x00 0x08 0x2d 0x1da>;
+				phandle = <0x157>;
+			};
+
+			rm-io8-pwm0-ch1 {
+				rockchip,pins = <0x00 0x08 0x2e 0x1da>;
+				phandle = <0x177>;
+			};
+
+			rm-io8-pwm0-ch2 {
+				rockchip,pins = <0x00 0x08 0x2f 0x1da>;
+				phandle = <0x198>;
+			};
+
+			rm-io8-pwm0-ch3 {
+				rockchip,pins = <0x00 0x08 0x30 0x1da>;
+				phandle = <0x1b7>;
+			};
+
+			rm-io8-pwm1-ch0 {
+				rockchip,pins = <0x00 0x08 0x31 0x1da>;
+				phandle = <0x21>;
+			};
+
+			rm-io8-pwm1-ch1 {
+				rockchip,pins = <0x00 0x08 0x32 0x1da>;
+				phandle = <0x41>;
+			};
+
+			rm-io8-pwm1-ch2 {
+				rockchip,pins = <0x00 0x08 0x33 0x1da>;
+				phandle = <0x61>;
+			};
+
+			rm-io8-pwm1-ch3 {
+				rockchip,pins = <0x00 0x08 0x34 0x1da>;
+				phandle = <0x81>;
+			};
+
+			rm-io8-pwm1-ch4 {
+				rockchip,pins = <0x00 0x08 0x35 0x1da>;
+				phandle = <0xa1>;
+			};
+
+			rm-io8-pwm1-ch5 {
+				rockchip,pins = <0x00 0x08 0x36 0x1da>;
+				phandle = <0xc1>;
+			};
+
+			rm-io8-pwm1-ch6 {
+				rockchip,pins = <0x00 0x08 0x37 0x1da>;
+				phandle = <0xe1>;
+			};
+
+			rm-io8-pwm1-ch7 {
+				rockchip,pins = <0x00 0x08 0x38 0x1da>;
+				phandle = <0x101>;
+			};
+		};
+
+		rm_io9 {
+
+			rm-io9-pwm0-ch0 {
+				rockchip,pins = <0x00 0x09 0x2d 0x1da>;
+				phandle = <0x158>;
+			};
+
+			rm-io9-pwm0-ch1 {
+				rockchip,pins = <0x00 0x09 0x2e 0x1da>;
+				phandle = <0x178>;
+			};
+
+			rm-io9-pwm0-ch2 {
+				rockchip,pins = <0x00 0x09 0x2f 0x1da>;
+				phandle = <0x199>;
+			};
+
+			rm-io9-pwm0-ch3 {
+				rockchip,pins = <0x00 0x09 0x30 0x1da>;
+				phandle = <0x1b8>;
+			};
+
+			rm-io9-pwm1-ch0 {
+				rockchip,pins = <0x00 0x09 0x31 0x1da>;
+				phandle = <0x22>;
+			};
+
+			rm-io9-pwm1-ch1 {
+				rockchip,pins = <0x00 0x09 0x32 0x1da>;
+				phandle = <0x42>;
+			};
+
+			rm-io9-pwm1-ch2 {
+				rockchip,pins = <0x00 0x09 0x33 0x1da>;
+				phandle = <0x62>;
+			};
+
+			rm-io9-pwm1-ch3 {
+				rockchip,pins = <0x00 0x09 0x34 0x1da>;
+				phandle = <0x82>;
+			};
+
+			rm-io9-pwm1-ch4 {
+				rockchip,pins = <0x00 0x09 0x35 0x1da>;
+				phandle = <0xa2>;
+			};
+
+			rm-io9-pwm1-ch5 {
+				rockchip,pins = <0x00 0x09 0x36 0x1da>;
+				phandle = <0xc2>;
+			};
+
+			rm-io9-pwm1-ch6 {
+				rockchip,pins = <0x00 0x09 0x37 0x1da>;
+				phandle = <0xe2>;
+			};
+
+			rm-io9-pwm1-ch7 {
+				rockchip,pins = <0x00 0x09 0x38 0x1da>;
+				phandle = <0x102>;
+			};
+		};
+
+		rm_io10 {
+
+			rm-io10-pwm0-ch0 {
+				rockchip,pins = <0x00 0x0a 0x2d 0x1da>;
+				phandle = <0x159>;
+			};
+
+			rm-io10-pwm0-ch1 {
+				rockchip,pins = <0x00 0x0a 0x2e 0x1da>;
+				phandle = <0x179>;
+			};
+
+			rm-io10-pwm0-ch2 {
+				rockchip,pins = <0x00 0x0a 0x2f 0x1da>;
+				phandle = <0x19a>;
+			};
+
+			rm-io10-pwm0-ch3 {
+				rockchip,pins = <0x00 0x0a 0x30 0x1da>;
+				phandle = <0x1b9>;
+			};
+
+			rm-io10-pwm1-ch0 {
+				rockchip,pins = <0x00 0x0a 0x31 0x1da>;
+				phandle = <0x23>;
+			};
+
+			rm-io10-pwm1-ch1 {
+				rockchip,pins = <0x00 0x0a 0x32 0x1da>;
+				phandle = <0x43>;
+			};
+
+			rm-io10-pwm1-ch2 {
+				rockchip,pins = <0x00 0x0a 0x33 0x1da>;
+				phandle = <0x63>;
+			};
+
+			rm-io10-pwm1-ch3 {
+				rockchip,pins = <0x00 0x0a 0x34 0x1da>;
+				phandle = <0x83>;
+			};
+
+			rm-io10-pwm1-ch4 {
+				rockchip,pins = <0x00 0x0a 0x35 0x1da>;
+				phandle = <0xa3>;
+			};
+
+			rm-io10-pwm1-ch5 {
+				rockchip,pins = <0x00 0x0a 0x36 0x1da>;
+				phandle = <0xc3>;
+			};
+
+			rm-io10-pwm1-ch6 {
+				rockchip,pins = <0x00 0x0a 0x37 0x1da>;
+				phandle = <0xe3>;
+			};
+
+			rm-io10-pwm1-ch7 {
+				rockchip,pins = <0x00 0x0a 0x38 0x1da>;
+				phandle = <0x103>;
+			};
+		};
+
+		rm_io11 {
+
+			rm-io11-pwm0-ch0 {
+				rockchip,pins = <0x00 0x0b 0x2d 0x1da>;
+				phandle = <0x15a>;
+			};
+
+			rm-io11-pwm0-ch1 {
+				rockchip,pins = <0x00 0x0b 0x2e 0x1da>;
+				phandle = <0x17a>;
+			};
+
+			rm-io11-pwm0-ch2 {
+				rockchip,pins = <0x00 0x0b 0x2f 0x1da>;
+				phandle = <0x19b>;
+			};
+
+			rm-io11-pwm0-ch3 {
+				rockchip,pins = <0x00 0x0b 0x30 0x1da>;
+				phandle = <0x1ba>;
+			};
+
+			rm-io11-pwm1-ch0 {
+				rockchip,pins = <0x00 0x0b 0x31 0x1da>;
+				phandle = <0x24>;
+			};
+
+			rm-io11-pwm1-ch1 {
+				rockchip,pins = <0x00 0x0b 0x32 0x1da>;
+				phandle = <0x44>;
+			};
+
+			rm-io11-pwm1-ch2 {
+				rockchip,pins = <0x00 0x0b 0x33 0x1da>;
+				phandle = <0x64>;
+			};
+
+			rm-io11-pwm1-ch3 {
+				rockchip,pins = <0x00 0x0b 0x34 0x1da>;
+				phandle = <0x84>;
+			};
+
+			rm-io11-pwm1-ch4 {
+				rockchip,pins = <0x00 0x0b 0x35 0x1da>;
+				phandle = <0xa4>;
+			};
+
+			rm-io11-pwm1-ch5 {
+				rockchip,pins = <0x00 0x0b 0x36 0x1da>;
+				phandle = <0xc4>;
+			};
+
+			rm-io11-pwm1-ch6 {
+				rockchip,pins = <0x00 0x0b 0x37 0x1da>;
+				phandle = <0xe4>;
+			};
+
+			rm-io11-pwm1-ch7 {
+				rockchip,pins = <0x00 0x0b 0x38 0x1da>;
+				phandle = <0x104>;
+			};
+		};
+
+		rm_io12 {
+
+			rm-io12-pwm0-ch0 {
+				rockchip,pins = <0x00 0x0c 0x2d 0x1da>;
+				phandle = <0x15b>;
+			};
+
+			rm-io12-pwm0-ch1 {
+				rockchip,pins = <0x00 0x0c 0x2e 0x1da>;
+				phandle = <0x17b>;
+			};
+
+			rm-io12-pwm0-ch2 {
+				rockchip,pins = <0x00 0x0c 0x2f 0x1da>;
+				phandle = <0x19c>;
+			};
+
+			rm-io12-pwm0-ch3 {
+				rockchip,pins = <0x00 0x0c 0x30 0x1da>;
+				phandle = <0x1bb>;
+			};
+
+			rm-io12-pwm1-ch0 {
+				rockchip,pins = <0x00 0x0c 0x31 0x1da>;
+				phandle = <0x25>;
+			};
+
+			rm-io12-pwm1-ch1 {
+				rockchip,pins = <0x00 0x0c 0x32 0x1da>;
+				phandle = <0x45>;
+			};
+
+			rm-io12-pwm1-ch2 {
+				rockchip,pins = <0x00 0x0c 0x33 0x1da>;
+				phandle = <0x65>;
+			};
+
+			rm-io12-pwm1-ch3 {
+				rockchip,pins = <0x00 0x0c 0x34 0x1da>;
+				phandle = <0x85>;
+			};
+
+			rm-io12-pwm1-ch4 {
+				rockchip,pins = <0x00 0x0c 0x35 0x1da>;
+				phandle = <0xa5>;
+			};
+
+			rm-io12-pwm1-ch5 {
+				rockchip,pins = <0x00 0x0c 0x36 0x1da>;
+				phandle = <0xc5>;
+			};
+
+			rm-io12-pwm1-ch6 {
+				rockchip,pins = <0x00 0x0c 0x37 0x1da>;
+				phandle = <0xe5>;
+			};
+
+			rm-io12-pwm1-ch7 {
+				rockchip,pins = <0x00 0x0c 0x38 0x1da>;
+				phandle = <0x105>;
+			};
+		};
+
+		rm_io13 {
+
+			rm-io13-pwm0-ch0 {
+				rockchip,pins = <0x00 0x0d 0x2d 0x1da>;
+				phandle = <0x15c>;
+			};
+
+			rm-io13-pwm0-ch1 {
+				rockchip,pins = <0x00 0x0d 0x2e 0x1da>;
+				phandle = <0x17c>;
+			};
+
+			rm-io13-pwm0-ch2 {
+				rockchip,pins = <0x00 0x0d 0x2f 0x1da>;
+				phandle = <0x19d>;
+			};
+
+			rm-io13-pwm0-ch3 {
+				rockchip,pins = <0x00 0x0d 0x30 0x1da>;
+				phandle = <0x1bc>;
+			};
+
+			rm-io13-pwm1-ch0 {
+				rockchip,pins = <0x00 0x0d 0x31 0x1da>;
+				phandle = <0x26>;
+			};
+
+			rm-io13-pwm1-ch1 {
+				rockchip,pins = <0x00 0x0d 0x32 0x1da>;
+				phandle = <0x46>;
+			};
+
+			rm-io13-pwm1-ch2 {
+				rockchip,pins = <0x00 0x0d 0x33 0x1da>;
+				phandle = <0x66>;
+			};
+
+			rm-io13-pwm1-ch3 {
+				rockchip,pins = <0x00 0x0d 0x34 0x1da>;
+				phandle = <0x86>;
+			};
+
+			rm-io13-pwm1-ch4 {
+				rockchip,pins = <0x00 0x0d 0x35 0x1da>;
+				phandle = <0xa6>;
+			};
+
+			rm-io13-pwm1-ch5 {
+				rockchip,pins = <0x00 0x0d 0x36 0x1da>;
+				phandle = <0xc6>;
+			};
+
+			rm-io13-pwm1-ch6 {
+				rockchip,pins = <0x00 0x0d 0x37 0x1da>;
+				phandle = <0xe6>;
+			};
+
+			rm-io13-pwm1-ch7 {
+				rockchip,pins = <0x00 0x0d 0x38 0x1da>;
+				phandle = <0x106>;
+			};
+		};
+
+		rm_io14 {
+
+			rm-io14-pwm0-ch0 {
+				rockchip,pins = <0x00 0x0e 0x2d 0x1da>;
+				phandle = <0x15d>;
+			};
+
+			rm-io14-pwm0-ch1 {
+				rockchip,pins = <0x00 0x0e 0x2e 0x1da>;
+				phandle = <0x17d>;
+			};
+
+			rm-io14-pwm0-ch2 {
+				rockchip,pins = <0x00 0x0e 0x2f 0x1da>;
+				phandle = <0x19e>;
+			};
+
+			rm-io14-pwm0-ch3 {
+				rockchip,pins = <0x00 0x0e 0x30 0x1da>;
+				phandle = <0x1bd>;
+			};
+
+			rm-io14-pwm1-ch0 {
+				rockchip,pins = <0x00 0x0e 0x31 0x1da>;
+				phandle = <0x27>;
+			};
+
+			rm-io14-pwm1-ch1 {
+				rockchip,pins = <0x00 0x0e 0x32 0x1da>;
+				phandle = <0x47>;
+			};
+
+			rm-io14-pwm1-ch2 {
+				rockchip,pins = <0x00 0x0e 0x33 0x1da>;
+				phandle = <0x67>;
+			};
+
+			rm-io14-pwm1-ch3 {
+				rockchip,pins = <0x00 0x0e 0x34 0x1da>;
+				phandle = <0x87>;
+			};
+
+			rm-io14-pwm1-ch4 {
+				rockchip,pins = <0x00 0x0e 0x35 0x1da>;
+				phandle = <0xa7>;
+			};
+
+			rm-io14-pwm1-ch5 {
+				rockchip,pins = <0x00 0x0e 0x36 0x1da>;
+				phandle = <0xc7>;
+			};
+
+			rm-io14-pwm1-ch6 {
+				rockchip,pins = <0x00 0x0e 0x37 0x1da>;
+				phandle = <0xe7>;
+			};
+
+			rm-io14-pwm1-ch7 {
+				rockchip,pins = <0x00 0x0e 0x38 0x1da>;
+				phandle = <0x107>;
+			};
+		};
+
+		rm_io15 {
+
+			rm-io15-pwm0-ch0 {
+				rockchip,pins = <0x00 0x0f 0x2d 0x1da>;
+				phandle = <0x15e>;
+			};
+
+			rm-io15-pwm0-ch1 {
+				rockchip,pins = <0x00 0x0f 0x2e 0x1da>;
+				phandle = <0x17e>;
+			};
+
+			rm-io15-pwm0-ch2 {
+				rockchip,pins = <0x00 0x0f 0x2f 0x1da>;
+				phandle = <0x18f>;
+			};
+
+			rm-io15-pwm0-ch3 {
+				rockchip,pins = <0x00 0x0f 0x30 0x1da>;
+				phandle = <0x1be>;
+			};
+
+			rm-io15-pwm1-ch0 {
+				rockchip,pins = <0x00 0x0f 0x31 0x1da>;
+				phandle = <0x28>;
+			};
+
+			rm-io15-pwm1-ch1 {
+				rockchip,pins = <0x00 0x0f 0x32 0x1da>;
+				phandle = <0x48>;
+			};
+
+			rm-io15-pwm1-ch2 {
+				rockchip,pins = <0x00 0x0f 0x33 0x1da>;
+				phandle = <0x68>;
+			};
+
+			rm-io15-pwm1-ch3 {
+				rockchip,pins = <0x00 0x0f 0x34 0x1da>;
+				phandle = <0x88>;
+			};
+
+			rm-io15-pwm1-ch4 {
+				rockchip,pins = <0x00 0x0f 0x35 0x1da>;
+				phandle = <0xa8>;
+			};
+
+			rm-io15-pwm1-ch5 {
+				rockchip,pins = <0x00 0x0f 0x36 0x1da>;
+				phandle = <0xc8>;
+			};
+
+			rm-io15-pwm1-ch6 {
+				rockchip,pins = <0x00 0x0f 0x37 0x1da>;
+				phandle = <0xe8>;
+			};
+
+			rm-io15-pwm1-ch7 {
+				rockchip,pins = <0x00 0x0f 0x38 0x1da>;
+				phandle = <0x108>;
+			};
+		};
+
+		rm_io16 {
+
+			rm-io16-pwm0-ch0 {
+				rockchip,pins = <0x00 0x10 0x2d 0x1da>;
+				phandle = <0x15f>;
+			};
+
+			rm-io16-pwm0-ch1 {
+				rockchip,pins = <0x00 0x10 0x2e 0x1da>;
+				phandle = <0x17f>;
+			};
+
+			rm-io16-pwm0-ch2 {
+				rockchip,pins = <0x00 0x10 0x2f 0x1da>;
+				phandle = <0x19f>;
+			};
+
+			rm-io16-pwm0-ch3 {
+				rockchip,pins = <0x00 0x10 0x30 0x1da>;
+				phandle = <0x1bf>;
+			};
+
+			rm-io16-pwm1-ch0 {
+				rockchip,pins = <0x00 0x10 0x31 0x1da>;
+				phandle = <0x29>;
+			};
+
+			rm-io16-pwm1-ch1 {
+				rockchip,pins = <0x00 0x10 0x32 0x1da>;
+				phandle = <0x49>;
+			};
+
+			rm-io16-pwm1-ch2 {
+				rockchip,pins = <0x00 0x10 0x33 0x1da>;
+				phandle = <0x69>;
+			};
+
+			rm-io16-pwm1-ch3 {
+				rockchip,pins = <0x00 0x10 0x34 0x1da>;
+				phandle = <0x89>;
+			};
+
+			rm-io16-pwm1-ch4 {
+				rockchip,pins = <0x00 0x10 0x35 0x1da>;
+				phandle = <0xa9>;
+			};
+
+			rm-io16-pwm1-ch5 {
+				rockchip,pins = <0x00 0x10 0x36 0x1da>;
+				phandle = <0xc9>;
+			};
+
+			rm-io16-pwm1-ch6 {
+				rockchip,pins = <0x00 0x10 0x37 0x1da>;
+				phandle = <0xe9>;
+			};
+
+			rm-io16-pwm1-ch7 {
+				rockchip,pins = <0x00 0x10 0x38 0x1da>;
+				phandle = <0x109>;
+			};
+		};
+
+		rm_io17 {
+
+			rm-io17-pwm0-ch0 {
+				rockchip,pins = <0x00 0x11 0x2d 0x1da>;
+				phandle = <0x160>;
+			};
+
+			rm-io17-pwm0-ch1 {
+				rockchip,pins = <0x00 0x11 0x2e 0x1da>;
+				phandle = <0x180>;
+			};
+
+			rm-io17-pwm0-ch2 {
+				rockchip,pins = <0x00 0x11 0x2f 0x1da>;
+				phandle = <0x1a0>;
+			};
+
+			rm-io17-pwm0-ch3 {
+				rockchip,pins = <0x00 0x11 0x30 0x1da>;
+				phandle = <0x1c0>;
+			};
+
+			rm-io17-pwm1-ch0 {
+				rockchip,pins = <0x00 0x11 0x31 0x1da>;
+				phandle = <0x2a>;
+			};
+
+			rm-io17-pwm1-ch1 {
+				rockchip,pins = <0x00 0x11 0x32 0x1da>;
+				phandle = <0x4a>;
+			};
+
+			rm-io17-pwm1-ch2 {
+				rockchip,pins = <0x00 0x11 0x33 0x1da>;
+				phandle = <0x6a>;
+			};
+
+			rm-io17-pwm1-ch3 {
+				rockchip,pins = <0x00 0x11 0x34 0x1da>;
+				phandle = <0x8a>;
+			};
+
+			rm-io17-pwm1-ch4 {
+				rockchip,pins = <0x00 0x11 0x35 0x1da>;
+				phandle = <0xaa>;
+			};
+
+			rm-io17-pwm1-ch5 {
+				rockchip,pins = <0x00 0x11 0x36 0x1da>;
+				phandle = <0xca>;
+			};
+
+			rm-io17-pwm1-ch6 {
+				rockchip,pins = <0x00 0x11 0x37 0x1da>;
+				phandle = <0xea>;
+			};
+
+			rm-io17-pwm1-ch7 {
+				rockchip,pins = <0x00 0x11 0x38 0x1da>;
+				phandle = <0x10a>;
+			};
+		};
+
+		rm_io18 {
+
+			rm-io18-pwm0-ch0 {
+				rockchip,pins = <0x00 0x12 0x2d 0x1da>;
+				phandle = <0x161>;
+			};
+
+			rm-io18-pwm0-ch1 {
+				rockchip,pins = <0x00 0x12 0x2e 0x1da>;
+				phandle = <0x181>;
+			};
+
+			rm-io18-pwm0-ch2 {
+				rockchip,pins = <0x00 0x12 0x2f 0x1da>;
+				phandle = <0x1a1>;
+			};
+
+			rm-io18-pwm0-ch3 {
+				rockchip,pins = <0x00 0x12 0x30 0x1da>;
+				phandle = <0x1c1>;
+			};
+
+			rm-io18-pwm1-ch0 {
+				rockchip,pins = <0x00 0x12 0x31 0x1da>;
+				phandle = <0x2b>;
+			};
+
+			rm-io18-pwm1-ch1 {
+				rockchip,pins = <0x00 0x12 0x32 0x1da>;
+				phandle = <0x4b>;
+			};
+
+			rm-io18-pwm1-ch2 {
+				rockchip,pins = <0x00 0x12 0x33 0x1da>;
+				phandle = <0x6b>;
+			};
+
+			rm-io18-pwm1-ch3 {
+				rockchip,pins = <0x00 0x12 0x34 0x1da>;
+				phandle = <0x8b>;
+			};
+
+			rm-io18-pwm1-ch4 {
+				rockchip,pins = <0x00 0x12 0x35 0x1da>;
+				phandle = <0xab>;
+			};
+
+			rm-io18-pwm1-ch5 {
+				rockchip,pins = <0x00 0x12 0x36 0x1da>;
+				phandle = <0xcb>;
+			};
+
+			rm-io18-pwm1-ch6 {
+				rockchip,pins = <0x00 0x12 0x37 0x1da>;
+				phandle = <0xeb>;
+			};
+
+			rm-io18-pwm1-ch7 {
+				rockchip,pins = <0x00 0x12 0x38 0x1da>;
+				phandle = <0x10b>;
+			};
+		};
+
+		rm_io19 {
+
+			rm-io19-pwm0-ch0 {
+				rockchip,pins = <0x00 0x13 0x2d 0x1da>;
+				phandle = <0x162>;
+			};
+
+			rm-io19-pwm0-ch1 {
+				rockchip,pins = <0x00 0x13 0x2e 0x1da>;
+				phandle = <0x182>;
+			};
+
+			rm-io19-pwm0-ch2 {
+				rockchip,pins = <0x00 0x13 0x2f 0x1da>;
+				phandle = <0x1a2>;
+			};
+
+			rm-io19-pwm0-ch3 {
+				rockchip,pins = <0x00 0x13 0x30 0x1da>;
+				phandle = <0x1c2>;
+			};
+
+			rm-io19-pwm1-ch0 {
+				rockchip,pins = <0x00 0x13 0x31 0x1da>;
+				phandle = <0x2c>;
+			};
+
+			rm-io19-pwm1-ch1 {
+				rockchip,pins = <0x00 0x13 0x32 0x1da>;
+				phandle = <0x4c>;
+			};
+
+			rm-io19-pwm1-ch2 {
+				rockchip,pins = <0x00 0x13 0x33 0x1da>;
+				phandle = <0x6c>;
+			};
+
+			rm-io19-pwm1-ch3 {
+				rockchip,pins = <0x00 0x13 0x34 0x1da>;
+				phandle = <0x8c>;
+			};
+
+			rm-io19-pwm1-ch4 {
+				rockchip,pins = <0x00 0x13 0x35 0x1da>;
+				phandle = <0xac>;
+			};
+
+			rm-io19-pwm1-ch5 {
+				rockchip,pins = <0x00 0x13 0x36 0x1da>;
+				phandle = <0xcc>;
+			};
+
+			rm-io19-pwm1-ch6 {
+				rockchip,pins = <0x00 0x13 0x37 0x1da>;
+				phandle = <0xec>;
+			};
+
+			rm-io19-pwm1-ch7 {
+				rockchip,pins = <0x00 0x13 0x38 0x1da>;
+				phandle = <0x10c>;
+			};
+		};
+
+		rm_io20 {
+
+			rm-io20-pwm0-ch0 {
+				rockchip,pins = <0x00 0x14 0x2d 0x1da>;
+				phandle = <0x163>;
+			};
+
+			rm-io20-pwm0-ch1 {
+				rockchip,pins = <0x00 0x14 0x2e 0x1da>;
+				phandle = <0x183>;
+			};
+
+			rm-io20-pwm0-ch2 {
+				rockchip,pins = <0x00 0x14 0x2f 0x1da>;
+				phandle = <0x1a3>;
+			};
+
+			rm-io20-pwm0-ch3 {
+				rockchip,pins = <0x00 0x14 0x30 0x1da>;
+				phandle = <0x1c3>;
+			};
+
+			rm-io20-pwm1-ch0 {
+				rockchip,pins = <0x00 0x14 0x31 0x1da>;
+				phandle = <0x2d>;
+			};
+
+			rm-io20-pwm1-ch1 {
+				rockchip,pins = <0x00 0x14 0x32 0x1da>;
+				phandle = <0x4d>;
+			};
+
+			rm-io20-pwm1-ch2 {
+				rockchip,pins = <0x00 0x14 0x33 0x1da>;
+				phandle = <0x6d>;
+			};
+
+			rm-io20-pwm1-ch3 {
+				rockchip,pins = <0x00 0x14 0x34 0x1da>;
+				phandle = <0x8d>;
+			};
+
+			rm-io20-pwm1-ch4 {
+				rockchip,pins = <0x00 0x14 0x35 0x1da>;
+				phandle = <0xad>;
+			};
+
+			rm-io20-pwm1-ch5 {
+				rockchip,pins = <0x00 0x14 0x36 0x1da>;
+				phandle = <0xcd>;
+			};
+
+			rm-io20-pwm1-ch6 {
+				rockchip,pins = <0x00 0x14 0x37 0x1da>;
+				phandle = <0xed>;
+			};
+
+			rm-io20-pwm1-ch7 {
+				rockchip,pins = <0x00 0x14 0x38 0x1da>;
+				phandle = <0x10d>;
+			};
+		};
+
+		rm_io21 {
+
+			rm-io21-pwm0-ch0 {
+				rockchip,pins = <0x00 0x15 0x2d 0x1da>;
+				phandle = <0x164>;
+			};
+
+			rm-io21-pwm0-ch1 {
+				rockchip,pins = <0x00 0x15 0x2e 0x1da>;
+				phandle = <0x184>;
+			};
+
+			rm-io21-pwm0-ch2 {
+				rockchip,pins = <0x00 0x15 0x2f 0x1da>;
+				phandle = <0x1a4>;
+			};
+
+			rm-io21-pwm0-ch3 {
+				rockchip,pins = <0x00 0x15 0x30 0x1da>;
+				phandle = <0x1c4>;
+			};
+
+			rm-io21-pwm1-ch0 {
+				rockchip,pins = <0x00 0x15 0x31 0x1da>;
+				phandle = <0x2e>;
+			};
+
+			rm-io21-pwm1-ch1 {
+				rockchip,pins = <0x00 0x15 0x32 0x1da>;
+				phandle = <0x4e>;
+			};
+
+			rm-io21-pwm1-ch2 {
+				rockchip,pins = <0x00 0x15 0x33 0x1da>;
+				phandle = <0x6e>;
+			};
+
+			rm-io21-pwm1-ch3 {
+				rockchip,pins = <0x00 0x15 0x34 0x1da>;
+				phandle = <0x8e>;
+			};
+
+			rm-io21-pwm1-ch4 {
+				rockchip,pins = <0x00 0x15 0x35 0x1da>;
+				phandle = <0xae>;
+			};
+
+			rm-io21-pwm1-ch5 {
+				rockchip,pins = <0x00 0x15 0x36 0x1da>;
+				phandle = <0xce>;
+			};
+
+			rm-io21-pwm1-ch6 {
+				rockchip,pins = <0x00 0x15 0x37 0x1da>;
+				phandle = <0xee>;
+			};
+
+			rm-io21-pwm1-ch7 {
+				rockchip,pins = <0x00 0x15 0x38 0x1da>;
+				phandle = <0x10e>;
+			};
+
+			rm-io21-wdt-tsadc-shut {
+				rockchip,pins = <0x00 0x15 0x5c 0x1d3>;
+				phandle = <0x14c>;
+			};
+		};
+
+		rm_io22 {
+
+			rm-io22-pwm0-ch0 {
+				rockchip,pins = <0x00 0x16 0x2d 0x1da>;
+				phandle = <0x165>;
+			};
+
+			rm-io22-pwm0-ch1 {
+				rockchip,pins = <0x00 0x16 0x2e 0x1da>;
+				phandle = <0x185>;
+			};
+
+			rm-io22-pwm0-ch2 {
+				rockchip,pins = <0x00 0x16 0x2f 0x1da>;
+				phandle = <0x1a5>;
+			};
+
+			rm-io22-pwm0-ch3 {
+				rockchip,pins = <0x00 0x16 0x30 0x1da>;
+				phandle = <0x1c5>;
+			};
+
+			rm-io22-pwm1-ch0 {
+				rockchip,pins = <0x00 0x16 0x31 0x1da>;
+				phandle = <0x2f>;
+			};
+
+			rm-io22-pwm1-ch1 {
+				rockchip,pins = <0x00 0x16 0x32 0x1da>;
+				phandle = <0x4f>;
+			};
+
+			rm-io22-pwm1-ch2 {
+				rockchip,pins = <0x00 0x16 0x33 0x1da>;
+				phandle = <0x6f>;
+			};
+
+			rm-io22-pwm1-ch3 {
+				rockchip,pins = <0x00 0x16 0x34 0x1da>;
+				phandle = <0x8f>;
+			};
+
+			rm-io22-pwm1-ch4 {
+				rockchip,pins = <0x00 0x16 0x35 0x1da>;
+				phandle = <0xaf>;
+			};
+
+			rm-io22-pwm1-ch5 {
+				rockchip,pins = <0x00 0x16 0x36 0x1da>;
+				phandle = <0xcf>;
+			};
+
+			rm-io22-pwm1-ch6 {
+				rockchip,pins = <0x00 0x16 0x37 0x1da>;
+				phandle = <0xef>;
+			};
+
+			rm-io22-pwm1-ch7 {
+				rockchip,pins = <0x00 0x16 0x38 0x1da>;
+				phandle = <0x10f>;
+			};
+		};
+
+		rm_io23 {
+
+			rm-io23-pwm0-ch0 {
+				rockchip,pins = <0x00 0x17 0x2d 0x1da>;
+				phandle = <0x166>;
+			};
+
+			rm-io23-pwm0-ch1 {
+				rockchip,pins = <0x00 0x17 0x2e 0x1da>;
+				phandle = <0x186>;
+			};
+
+			rm-io23-pwm0-ch2 {
+				rockchip,pins = <0x00 0x17 0x2f 0x1da>;
+				phandle = <0x1a6>;
+			};
+
+			rm-io23-pwm0-ch3 {
+				rockchip,pins = <0x00 0x17 0x30 0x1da>;
+				phandle = <0x1c6>;
+			};
+
+			rm-io23-pwm1-ch0 {
+				rockchip,pins = <0x00 0x17 0x31 0x1da>;
+				phandle = <0x30>;
+			};
+
+			rm-io23-pwm1-ch1 {
+				rockchip,pins = <0x00 0x17 0x32 0x1da>;
+				phandle = <0x50>;
+			};
+
+			rm-io23-pwm1-ch2 {
+				rockchip,pins = <0x00 0x17 0x33 0x1da>;
+				phandle = <0x70>;
+			};
+
+			rm-io23-pwm1-ch3 {
+				rockchip,pins = <0x00 0x17 0x34 0x1da>;
+				phandle = <0x90>;
+			};
+
+			rm-io23-pwm1-ch4 {
+				rockchip,pins = <0x00 0x17 0x35 0x1da>;
+				phandle = <0xb0>;
+			};
+
+			rm-io23-pwm1-ch5 {
+				rockchip,pins = <0x00 0x17 0x36 0x1da>;
+				phandle = <0xd0>;
+			};
+
+			rm-io23-pwm1-ch6 {
+				rockchip,pins = <0x00 0x17 0x37 0x1da>;
+				phandle = <0xf0>;
+			};
+
+			rm-io23-pwm1-ch7 {
+				rockchip,pins = <0x00 0x17 0x38 0x1da>;
+				phandle = <0x110>;
+			};
+		};
+
+		rm_io24 {
+
+			rm-io24-pwm0-ch0 {
+				rockchip,pins = <0x01 0x09 0x2d 0x1da>;
+				phandle = <0x167>;
+			};
+
+			rm-io24-pwm0-ch1 {
+				rockchip,pins = <0x01 0x09 0x2e 0x1da>;
+				phandle = <0x187>;
+			};
+
+			rm-io24-pwm0-ch2 {
+				rockchip,pins = <0x01 0x09 0x2f 0x1da>;
+				phandle = <0x1a7>;
+			};
+
+			rm-io24-pwm0-ch3 {
+				rockchip,pins = <0x01 0x09 0x30 0x1da>;
+				phandle = <0x1c7>;
+			};
+
+			rm-io24-pwm1-ch0 {
+				rockchip,pins = <0x01 0x09 0x31 0x1da>;
+				phandle = <0x31>;
+			};
+
+			rm-io24-pwm1-ch1 {
+				rockchip,pins = <0x01 0x09 0x32 0x1da>;
+				phandle = <0x51>;
+			};
+
+			rm-io24-pwm1-ch2 {
+				rockchip,pins = <0x01 0x09 0x33 0x1da>;
+				phandle = <0x71>;
+			};
+
+			rm-io24-pwm1-ch3 {
+				rockchip,pins = <0x01 0x09 0x34 0x1da>;
+				phandle = <0x91>;
+			};
+
+			rm-io24-pwm1-ch4 {
+				rockchip,pins = <0x01 0x09 0x35 0x1da>;
+				phandle = <0xb1>;
+			};
+
+			rm-io24-pwm1-ch5 {
+				rockchip,pins = <0x01 0x09 0x36 0x1da>;
+				phandle = <0xd1>;
+			};
+
+			rm-io24-pwm1-ch6 {
+				rockchip,pins = <0x01 0x09 0x37 0x1da>;
+				phandle = <0xf1>;
+			};
+
+			rm-io24-pwm1-ch7 {
+				rockchip,pins = <0x01 0x09 0x38 0x1da>;
+				phandle = <0x111>;
+			};
+		};
+
+		rm_io25 {
+
+			rm-io25-pwm0-ch0 {
+				rockchip,pins = <0x01 0x0a 0x2d 0x1da>;
+				phandle = <0x168>;
+			};
+
+			rm-io25-pwm0-ch1 {
+				rockchip,pins = <0x01 0x0a 0x2e 0x1da>;
+				phandle = <0x188>;
+			};
+
+			rm-io25-pwm0-ch2 {
+				rockchip,pins = <0x01 0x0a 0x2f 0x1da>;
+				phandle = <0x1a8>;
+			};
+
+			rm-io25-pwm0-ch3 {
+				rockchip,pins = <0x01 0x0a 0x30 0x1da>;
+				phandle = <0x1c8>;
+			};
+
+			rm-io25-pwm1-ch0 {
+				rockchip,pins = <0x01 0x0a 0x31 0x1da>;
+				phandle = <0x32>;
+			};
+
+			rm-io25-pwm1-ch1 {
+				rockchip,pins = <0x01 0x0a 0x32 0x1da>;
+				phandle = <0x52>;
+			};
+
+			rm-io25-pwm1-ch2 {
+				rockchip,pins = <0x01 0x0a 0x33 0x1da>;
+				phandle = <0x72>;
+			};
+
+			rm-io25-pwm1-ch3 {
+				rockchip,pins = <0x01 0x0a 0x34 0x1da>;
+				phandle = <0x92>;
+			};
+
+			rm-io25-pwm1-ch4 {
+				rockchip,pins = <0x01 0x0a 0x35 0x1da>;
+				phandle = <0xb2>;
+			};
+
+			rm-io25-pwm1-ch5 {
+				rockchip,pins = <0x01 0x0a 0x36 0x1da>;
+				phandle = <0xd2>;
+			};
+
+			rm-io25-pwm1-ch6 {
+				rockchip,pins = <0x01 0x0a 0x37 0x1da>;
+				phandle = <0xf2>;
+			};
+
+			rm-io25-pwm1-ch7 {
+				rockchip,pins = <0x01 0x0a 0x38 0x1da>;
+				phandle = <0x112>;
+			};
+		};
+
+		rm_io26 {
+
+			rm-io26-pwm0-ch0 {
+				rockchip,pins = <0x01 0x0b 0x2d 0x1da>;
+				phandle = <0x169>;
+			};
+
+			rm-io26-pwm0-ch1 {
+				rockchip,pins = <0x01 0x0b 0x2e 0x1da>;
+				phandle = <0x189>;
+			};
+
+			rm-io26-pwm0-ch2 {
+				rockchip,pins = <0x01 0x0b 0x2f 0x1da>;
+				phandle = <0x1a9>;
+			};
+
+			rm-io26-pwm0-ch3 {
+				rockchip,pins = <0x01 0x0b 0x30 0x1da>;
+				phandle = <0x1c9>;
+			};
+
+			rm-io26-pwm1-ch0 {
+				rockchip,pins = <0x01 0x0b 0x31 0x1da>;
+				phandle = <0x33>;
+			};
+
+			rm-io26-pwm1-ch1 {
+				rockchip,pins = <0x01 0x0b 0x32 0x1da>;
+				phandle = <0x53>;
+			};
+
+			rm-io26-pwm1-ch2 {
+				rockchip,pins = <0x01 0x0b 0x33 0x1da>;
+				phandle = <0x73>;
+			};
+
+			rm-io26-pwm1-ch3 {
+				rockchip,pins = <0x01 0x0b 0x34 0x1da>;
+				phandle = <0x93>;
+			};
+
+			rm-io26-pwm1-ch4 {
+				rockchip,pins = <0x01 0x0b 0x35 0x1da>;
+				phandle = <0xb3>;
+			};
+
+			rm-io26-pwm1-ch5 {
+				rockchip,pins = <0x01 0x0b 0x36 0x1da>;
+				phandle = <0xd3>;
+			};
+
+			rm-io26-pwm1-ch6 {
+				rockchip,pins = <0x01 0x0b 0x37 0x1da>;
+				phandle = <0xf3>;
+			};
+
+			rm-io26-pwm1-ch7 {
+				rockchip,pins = <0x01 0x0b 0x38 0x1da>;
+				phandle = <0x113>;
+			};
+		};
+
+		rm_io27 {
+
+			rm-io27-pwm0-ch0 {
+				rockchip,pins = <0x01 0x12 0x2d 0x1da>;
+				phandle = <0x16a>;
+			};
+
+			rm-io27-pwm0-ch1 {
+				rockchip,pins = <0x01 0x12 0x2e 0x1da>;
+				phandle = <0x18a>;
+			};
+
+			rm-io27-pwm0-ch2 {
+				rockchip,pins = <0x01 0x12 0x2f 0x1da>;
+				phandle = <0x1aa>;
+			};
+
+			rm-io27-pwm0-ch3 {
+				rockchip,pins = <0x01 0x12 0x30 0x1da>;
+				phandle = <0x1ca>;
+			};
+
+			rm-io27-pwm1-ch0 {
+				rockchip,pins = <0x01 0x12 0x31 0x1da>;
+				phandle = <0x34>;
+			};
+
+			rm-io27-pwm1-ch1 {
+				rockchip,pins = <0x01 0x12 0x32 0x1da>;
+				phandle = <0x54>;
+			};
+
+			rm-io27-pwm1-ch2 {
+				rockchip,pins = <0x01 0x12 0x33 0x1da>;
+				phandle = <0x74>;
+			};
+
+			rm-io27-pwm1-ch3 {
+				rockchip,pins = <0x01 0x12 0x34 0x1da>;
+				phandle = <0x94>;
+			};
+
+			rm-io27-pwm1-ch4 {
+				rockchip,pins = <0x01 0x12 0x35 0x1da>;
+				phandle = <0xb4>;
+			};
+
+			rm-io27-pwm1-ch5 {
+				rockchip,pins = <0x01 0x12 0x36 0x1da>;
+				phandle = <0xd4>;
+			};
+
+			rm-io27-pwm1-ch6 {
+				rockchip,pins = <0x01 0x12 0x37 0x1da>;
+				phandle = <0xf4>;
+			};
+
+			rm-io27-pwm1-ch7 {
+				rockchip,pins = <0x01 0x12 0x38 0x1da>;
+				phandle = <0x114>;
+			};
+		};
+
+		rm_io28 {
+
+			rm-io28-pwm0-ch0 {
+				rockchip,pins = <0x01 0x13 0x2d 0x1da>;
+				phandle = <0x16b>;
+			};
+
+			rm-io28-pwm0-ch1 {
+				rockchip,pins = <0x01 0x13 0x2e 0x1da>;
+				phandle = <0x18b>;
+			};
+
+			rm-io28-pwm0-ch2 {
+				rockchip,pins = <0x01 0x13 0x2f 0x1da>;
+				phandle = <0x1ab>;
+			};
+
+			rm-io28-pwm0-ch3 {
+				rockchip,pins = <0x01 0x13 0x30 0x1da>;
+				phandle = <0x1cb>;
+			};
+
+			rm-io28-pwm1-ch0 {
+				rockchip,pins = <0x01 0x13 0x31 0x1da>;
+				phandle = <0x35>;
+			};
+
+			rm-io28-pwm1-ch1 {
+				rockchip,pins = <0x01 0x13 0x32 0x1da>;
+				phandle = <0x55>;
+			};
+
+			rm-io28-pwm1-ch2 {
+				rockchip,pins = <0x01 0x13 0x33 0x1da>;
+				phandle = <0x75>;
+			};
+
+			rm-io28-pwm1-ch3 {
+				rockchip,pins = <0x01 0x13 0x34 0x1da>;
+				phandle = <0x95>;
+			};
+
+			rm-io28-pwm1-ch4 {
+				rockchip,pins = <0x01 0x13 0x35 0x1da>;
+				phandle = <0xb5>;
+			};
+
+			rm-io28-pwm1-ch5 {
+				rockchip,pins = <0x01 0x13 0x36 0x1da>;
+				phandle = <0xd5>;
+			};
+
+			rm-io28-pwm1-ch6 {
+				rockchip,pins = <0x01 0x13 0x37 0x1da>;
+				phandle = <0xf5>;
+			};
+
+			rm-io28-pwm1-ch7 {
+				rockchip,pins = <0x01 0x13 0x38 0x1da>;
+				phandle = <0x115>;
+			};
+		};
+
+		rm_io29 {
+
+			rm-io29-pwm0-ch0 {
+				rockchip,pins = <0x01 0x19 0x2d 0x1da>;
+				phandle = <0x16c>;
+			};
+
+			rm-io29-pwm0-ch1 {
+				rockchip,pins = <0x01 0x19 0x2e 0x1da>;
+				phandle = <0x18c>;
+			};
+
+			rm-io29-pwm0-ch2 {
+				rockchip,pins = <0x01 0x19 0x2f 0x1da>;
+				phandle = <0x1ac>;
+			};
+
+			rm-io29-pwm0-ch3 {
+				rockchip,pins = <0x01 0x19 0x30 0x1da>;
+				phandle = <0x1cc>;
+			};
+
+			rm-io29-pwm1-ch0 {
+				rockchip,pins = <0x01 0x19 0x31 0x1da>;
+				phandle = <0x36>;
+			};
+
+			rm-io29-pwm1-ch1 {
+				rockchip,pins = <0x01 0x19 0x32 0x1da>;
+				phandle = <0x56>;
+			};
+
+			rm-io29-pwm1-ch2 {
+				rockchip,pins = <0x01 0x19 0x33 0x1da>;
+				phandle = <0x76>;
+			};
+
+			rm-io29-pwm1-ch3 {
+				rockchip,pins = <0x01 0x19 0x34 0x1da>;
+				phandle = <0x96>;
+			};
+
+			rm-io29-pwm1-ch4 {
+				rockchip,pins = <0x01 0x19 0x35 0x1da>;
+				phandle = <0xb6>;
+			};
+
+			rm-io29-pwm1-ch5 {
+				rockchip,pins = <0x01 0x19 0x36 0x1da>;
+				phandle = <0xd6>;
+			};
+
+			rm-io29-pwm1-ch6 {
+				rockchip,pins = <0x01 0x19 0x37 0x1da>;
+				phandle = <0xf6>;
+			};
+
+			rm-io29-pwm1-ch7 {
+				rockchip,pins = <0x01 0x19 0x38 0x1da>;
+				phandle = <0x116>;
+			};
+		};
+
+		rm_io30 {
+
+			rm-io30-pwm0-ch0 {
+				rockchip,pins = <0x01 0x1a 0x2d 0x1da>;
+				phandle = <0x16d>;
+			};
+
+			rm-io30-pwm0-ch1 {
+				rockchip,pins = <0x01 0x1a 0x2e 0x1da>;
+				phandle = <0x18d>;
+			};
+
+			rm-io30-pwm0-ch2 {
+				rockchip,pins = <0x01 0x1a 0x2f 0x1da>;
+				phandle = <0x1ad>;
+			};
+
+			rm-io30-pwm0-ch3 {
+				rockchip,pins = <0x01 0x1a 0x30 0x1da>;
+				phandle = <0x1cd>;
+			};
+
+			rm-io30-pwm1-ch0 {
+				rockchip,pins = <0x01 0x1a 0x31 0x1da>;
+				phandle = <0x37>;
+			};
+
+			rm-io30-pwm1-ch1 {
+				rockchip,pins = <0x01 0x1a 0x32 0x1da>;
+				phandle = <0x57>;
+			};
+
+			rm-io30-pwm1-ch2 {
+				rockchip,pins = <0x01 0x1a 0x33 0x1da>;
+				phandle = <0x77>;
+			};
+
+			rm-io30-pwm1-ch3 {
+				rockchip,pins = <0x01 0x1a 0x34 0x1da>;
+				phandle = <0x97>;
+			};
+
+			rm-io30-pwm1-ch4 {
+				rockchip,pins = <0x01 0x1a 0x35 0x1da>;
+				phandle = <0xb7>;
+			};
+
+			rm-io30-pwm1-ch5 {
+				rockchip,pins = <0x01 0x1a 0x36 0x1da>;
+				phandle = <0xd7>;
+			};
+
+			rm-io30-pwm1-ch6 {
+				rockchip,pins = <0x01 0x1a 0x37 0x1da>;
+				phandle = <0xf7>;
+			};
+
+			rm-io30-pwm1-ch7 {
+				rockchip,pins = <0x01 0x1a 0x38 0x1da>;
+				phandle = <0x117>;
+			};
+		};
+
+		rm_io31 {
+
+			rm-io31-pwm0-ch0 {
+				rockchip,pins = <0x01 0x1b 0x2d 0x1da>;
+				phandle = <0x16e>;
+			};
+
+			rm-io31-pwm0-ch1 {
+				rockchip,pins = <0x01 0x1b 0x2e 0x1da>;
+				phandle = <0x18e>;
+			};
+
+			rm-io31-pwm0-ch2 {
+				rockchip,pins = <0x01 0x1b 0x2f 0x1da>;
+				phandle = <0x1ae>;
+			};
+
+			rm-io31-pwm0-ch3 {
+				rockchip,pins = <0x01 0x1b 0x30 0x1da>;
+				phandle = <0x1ce>;
+			};
+
+			rm-io31-pwm1-ch0 {
+				rockchip,pins = <0x01 0x1b 0x31 0x1da>;
+				phandle = <0x38>;
+			};
+
+			rm-io31-pwm1-ch1 {
+				rockchip,pins = <0x01 0x1b 0x32 0x1da>;
+				phandle = <0x58>;
+			};
+
+			rm-io31-pwm1-ch2 {
+				rockchip,pins = <0x01 0x1b 0x33 0x1da>;
+				phandle = <0x78>;
+			};
+
+			rm-io31-pwm1-ch3 {
+				rockchip,pins = <0x01 0x1b 0x34 0x1da>;
+				phandle = <0x98>;
+			};
+
+			rm-io31-pwm1-ch4 {
+				rockchip,pins = <0x01 0x1b 0x35 0x1da>;
+				phandle = <0xb8>;
+			};
+
+			rm-io31-pwm1-ch5 {
+				rockchip,pins = <0x01 0x1b 0x36 0x1da>;
+				phandle = <0xd8>;
+			};
+
+			rm-io31-pwm1-ch6 {
+				rockchip,pins = <0x01 0x1b 0x37 0x1da>;
+				phandle = <0xf8>;
+			};
+
+			rm-io31-pwm1-ch7 {
+				rockchip,pins = <0x01 0x1b 0x38 0x1da>;
+				phandle = <0x118>;
+			};
+		};
+
+		tsadc {
+
+			wdt-tsadc-gpio {
+				rockchip,pins = <0x00 0x15 0x00 0x1d3>;
+				phandle = <0x14b>;
+			};
+		};
+
+		lcd {
+
+			lcd-pwren-h {
+				rockchip,pins = <0x01 0x14 0x00 0x1d5>;
+				phandle = <0x1f7>;
+			};
+		};
+	};
+
+	display-subsystem {
+		compatible = "rockchip,display-subsystem";
+		ports = <0x1db>;
+		status = "okay";
+		logo-memory-region = <0x1dc>;
+
+		route {
+
+			route-dsi {
+				status = "okay";
+				logo,uboot = "logo.bmp";
+				logo,kernel = "logo_kernel.bmp";
+				logo,mode = "center";
+				charge_logo,mode = "center";
+				connect = <0x1dd>;
+			};
+		};
+	};
+
+	ethernet@ff4c8000 {
+		compatible = "rockchip,rk3506-gmac\0snps,dwmac-4.20a";
+		reg = <0xff4c8000 0x2000>;
+		interrupts = <0x00 0x42 0x04 0x00 0x45 0x04>;
+		interrupt-names = "macirq\0eth_wake_irq";
+		rockchip,grf = <0x11a>;
+		clocks = <0x02 0xbd 0x02 0xd7 0x02 0xba 0x02 0xb8>;
+		clock-names = "stmmaceth\0ptp_ref\0pclk_mac\0aclk_mac";
+		resets = <0x02 0x11b>;
+		reset-names = "stmmaceth";
+		snps,mixed-burst;
+		snps,tso;
+		snps,axi-config = <0x1de>;
+		snps,mtl-rx-config = <0x1df>;
+		snps,mtl-tx-config = <0x1e0>;
+		phy-mode = "rmii";
+		status = "disabled";
+
+		mdio {
+			compatible = "snps,dwmac-mdio";
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+		};
+
+		stmmac-axi-config {
+			snps,wr_osr_lmt = <0x04>;
+			snps,rd_osr_lmt = <0x08>;
+			snps,blen = <0x00 0x00 0x00 0x00 0x10 0x08 0x04>;
+			phandle = <0x1de>;
+		};
+
+		rx-queues-config {
+			snps,rx-queues-to-use = <0x01>;
+			phandle = <0x1df>;
+
+			queue0 {
+				status = "okay";
+			};
+		};
+
+		tx-queues-config {
+			snps,tx-queues-to-use = <0x01>;
+			phandle = <0x1e0>;
+
+			queue0 {
+				status = "okay";
+			};
+		};
+	};
+
+	ethernet@ff4d0000 {
+		compatible = "rockchip,rk3506-gmac\0snps,dwmac-4.20a";
+		reg = <0xff4d0000 0x2000>;
+		interrupts = <0x00 0x46 0x04 0x00 0x49 0x04>;
+		interrupt-names = "macirq\0eth_wake_irq";
+		rockchip,grf = <0x11a>;
+		clocks = <0x02 0xbe 0x02 0xd8 0x02 0xbb 0x02 0xb9>;
+		clock-names = "stmmaceth\0ptp_ref\0pclk_mac\0aclk_mac";
+		resets = <0x02 0x11c>;
+		reset-names = "stmmaceth";
+		snps,mixed-burst;
+		snps,tso;
+		snps,axi-config = <0x1e1>;
+		snps,mtl-rx-config = <0x1e2>;
+		snps,mtl-tx-config = <0x1e3>;
+		phy-mode = "rmii";
+		status = "disabled";
+
+		mdio {
+			compatible = "snps,dwmac-mdio";
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+		};
+
+		stmmac-axi-config {
+			snps,wr_osr_lmt = <0x04>;
+			snps,rd_osr_lmt = <0x08>;
+			snps,blen = <0x00 0x00 0x00 0x00 0x10 0x08 0x04>;
+			phandle = <0x1e1>;
+		};
+
+		rx-queues-config {
+			snps,rx-queues-to-use = <0x01>;
+			phandle = <0x1e2>;
+
+			queue0 {
+				status = "okay";
+			};
+		};
+
+		tx-queues-config {
+			snps,tx-queues-to-use = <0x01>;
+			phandle = <0x1e3>;
+
+			queue0 {
+				status = "okay";
+			};
+		};
+	};
+
+	vop@ff600000 {
+		compatible = "rockchip,rk3506-vop";
+		reg = <0xff600000 0x200 0xff600a00 0x400>;
+		reg-names = "regs\0gamma_lut";
+		rockchip,grf = <0x11a>;
+		interrupts = <0x00 0x3b 0x04>;
+		clocks = <0x02 0xe0 0x02 0xe2 0x02 0xe1>;
+		clock-names = "aclk_vop\0dclk_vop\0hclk_vop";
+		status = "okay";
+
+		port {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			phandle = <0x1db>;
+
+			endpoint@0 {
+				reg = <0x00>;
+				remote-endpoint = <0x1e4>;
+				phandle = <0x119>;
+			};
+
+			endpoint@1 {
+				reg = <0x01>;
+				remote-endpoint = <0x1e5>;
+				phandle = <0x1dd>;
+			};
+		};
+	};
+
+	dsi@ff640000 {
+		rockchip,lane-rate = <500>;
+		compatible = "rockchip,rk3506-mipi-dsi";
+		reg = <0xff640000 0x10000>;
+		interrupts = <0x00 0x3c 0x04>;
+		clocks = <0x02 0xe4>;
+		clock-names = "pclk";
+		resets = <0x02 0x15d>;
+		reset-names = "apb";
+		phys = <0x1e6>;
+		phy-names = "dphy";
+		rockchip,grf = <0x11a>;
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		status = "okay";
+
+		ports {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+
+			port@0 {
+				reg = <0x00>;
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+
+				endpoint@0 {
+					reg = <0x00>;
+					remote-endpoint = <0x1dd>;
+					status = "okay";
+					phandle = <0x1e5>;
+				};
+			};
+
+			port@1 {
+				reg = <0x01>;
+
+				endpoint {
+					remote-endpoint = <0x1e7>;
+					phandle = <0x1ea>;
+				};
+			};
+		};
+
+		panel@0 {
+			status = "okay";
+			compatible = "simple-panel-dsi";
+			reg = <0x00>;
+			prepare-delay-ms = <0x78>;
+			reset-delay-ms = <0x78>;
+			init-delay-ms = <0x78>;
+			disable-delay-ms = <0x78>;
+			unprepare-delay-ms = <0x78>;
+			dsi,flags = <0xc03>;
+			dsi,format = <0x00>;
+			dsi,lanes = <0x02>;
+			width-mm = <0x48>;
+			height-mm = <0x46>;
+			panel-init-sequence = [
+				05 14 01 01 39 00 06 FF 77 01 00 00 10 39 00 03
+				C0 3B 00 39 00 03 C1 0D 02 39 00 03 C2 31 05 39
+				00 11 B0 00 11 18 0E 11 06 07 08 07 22 04 12 0F
+				AA 31 18 39 00 11 B1 00 11 19 0E 12 07 08 08 08
+				22 04 11 11 A9 32 18 39 00 06 FF 77 01 00 00 11
+				15 00 02 B0 60 15 00 02 B1 32 15 00 02 B2 07 15
+				00 02 B3 80 15 00 02 B5 49 15 00 02 B7 85 15 00
+				02 B8 21 15 00 02 C1 78 15 00 02 C2 78 39 00 04
+				E0 00 1B 02 39 00 0C E1 08 A0 00 00 07 A0 00 00
+				00 44 44 39 00 0D E2 11 11 44 44 ED A0 00 00 EC
+				A0 00 00 39 00 05 E3 00 00 11 11 39 00 03 E4 44
+				44 39 00 11 E5 0A E9 D8 A0 0C EB D8 A0 0E ED D8
+				A0 10 EF D8 A0 39 00 05 E6 00 00 11 11 39 00 03
+				E7 44 44 39 00 11 E8 09 E8 D8 A0 0B EA D8 A0 0D
+				EC D8 A0 0F EE D8 A0 39 00 08 EB 02 00 E4 E4 88
+				00 40 39 00 03 EC 3C 00 39 00 11 ED AB 89 76 54
+				02 FF FF FF FF FF FF 20 45 67 98 BA 15 00 02 36
+				00 39 00 06 FF 77 01 00 00 13 15 00 02 E5 E4 39
+				00 06 FF 77 01 00 00 00 15 00 02 3A 77 05 78 01
+				11 05 00 01 29
+			];
+
+			power-supply = <0x1e8>;
+
+			display-timings {
+				native-mode = <0x1e9>;
+
+				timing0 {
+					clock-frequency = <30000000>;
+					hactive = <480>;
+					vactive = <480>;
+					hsync-len = <2>;
+					hback-porch = <50>;
+					hfront-porch = <50>;
+					vsync-len = <2>;
+					vback-porch = <50>;
+					vfront-porch = <50>;
+					hsync-active = <0>;
+					vsync-active = <0>;
+					de-active = <0>;
+					pixelclk-active = <0>;
+					phandle = <0x1e9>;
+				};
+
+				timing1 {
+					clock-frequency = <0x501bd00>;
+					hactive = <0x2d0>;
+					vactive = <0x500>;
+					vsync-len = <0x1e>;
+					vback-porch = <0x14>;
+					vfront-porch = <0x02>;
+					hsync-len = <0x32>;
+					hback-porch = <0xef>;
+					hfront-porch = <0x21>;
+					hsync-active = <0x00>;
+					vsync-active = <0x00>;
+					de-active = <0x00>;
+					pixelclk-active = <0x00>;
+				};
+
+				timing2 {
+					clock-frequency = <0x3c14dc0>;
+					hactive = <0x2d0>;
+					vactive = <0x500>;
+					vsync-len = <0x04>;
+					vback-porch = <0x0a>;
+					vfront-porch = <0x1e>;
+					hsync-len = <0x14>;
+					hback-porch = <0x14>;
+					hfront-porch = <0x28>;
+					hsync-active = <0x00>;
+					vsync-active = <0x00>;
+					de-active = <0x00>;
+					pixelclk-active = <0x00>;
+				};
+
+				ws-2inch8 {
+					clock-frequency = <0x2faf080>;
+					hactive = <0x1e0>;
+					vactive = <0x280>;
+					vsync-len = <0x96>;
+					vback-porch = <0x32>;
+					vfront-porch = <0x96>;
+					hsync-len = <0x96>;
+					hback-porch = <0x96>;
+					hfront-porch = <0x32>;
+					vsync-active = <0x00>;
+					hsync-active = <0x00>;
+					de-active = <0x00>;
+					pixelclk-active = <0x00>;
+				};
+
+				ws-3inch4 {
+					clock-frequency = <0x2faf080>;
+					hactive = <0x320>;
+					vactive = <0x320>;
+					vsync-len = <0x10>;
+					vback-porch = <0x04>;
+					vfront-porch = <0x08>;
+					hsync-len = <0x78>;
+					hback-porch = <0x20>;
+					hfront-porch = <0x06>;
+					vsync-active = <0x00>;
+					hsync-active = <0x00>;
+					de-active = <0x00>;
+					pixelclk-active = <0x00>;
+				};
+
+				ws-4inch {
+					clock-frequency = <0x2faf080>;
+					hactive = <0x1e0>;
+					vactive = <0x320>;
+					vsync-len = <0x14>;
+					vback-porch = <0x64>;
+					vfront-porch = <0x14>;
+					hsync-len = <0x96>;
+					hback-porch = <0x96>;
+					hfront-porch = <0x64>;
+					vsync-active = <0x00>;
+					hsync-active = <0x00>;
+					de-active = <0x00>;
+					pixelclk-active = <0x00>;
+				};
+
+				ws-7inch-5inch-c {
+					clock-frequency = <0x2faf080>;
+					hactive = <0x400>;
+					vactive = <0x258>;
+					vsync-len = <0x0a>;
+					vback-porch = <0x0a>;
+					vfront-porch = <0x0a>;
+					hsync-len = <0x64>;
+					hback-porch = <0x64>;
+					hfront-porch = <0x64>;
+					vsync-active = <0x00>;
+					hsync-active = <0x00>;
+					de-active = <0x00>;
+					pixelclk-active = <0x00>;
+				};
+
+				ws-7inch9 {
+					clock-frequency = <0x2faf080>;
+					hactive = <0x190>;
+					vactive = <0x500>;
+					vsync-len = <0x14>;
+					vback-porch = <0x0a>;
+					vfront-porch = <0x14>;
+					hsync-len = <0x28>;
+					hback-porch = <0x28>;
+					hfront-porch = <0x1e>;
+					vsync-active = <0x00>;
+					hsync-active = <0x00>;
+					de-active = <0x00>;
+					pixelclk-active = <0x00>;
+				};
+
+				ws-8inch-10inch1 {
+					clock-frequency = <0x4f78f88>;
+					hactive = <0x500>;
+					vactive = <0x320>;
+					vsync-len = <0x28>;
+					vback-porch = <0x30>;
+					vfront-porch = <0x28>;
+					hsync-len = <0x28>;
+					hback-porch = <0x9c>;
+					hfront-porch = <0x14>;
+					vsync-active = <0x00>;
+					hsync-active = <0x00>;
+					de-active = <0x00>;
+					pixelclk-active = <0x00>;
+				};
+
+				ws-11inch9 {
+					clock-frequency = <0x2faf080>;
+					hactive = <0x140>;
+					vactive = <0x5c8>;
+					vsync-len = <0x3c>;
+					vback-porch = <0x3c>;
+					vfront-porch = <0x3c>;
+					hsync-len = <0x3c>;
+					hback-porch = <0x3c>;
+					hfront-porch = <0x3c>;
+					vsync-active = <0x00>;
+					hsync-active = <0x00>;
+					de-active = <0x00>;
+					pixelclk-active = <0x00>;
+				};
+
+				ws-4inch-c {
+					clock-frequency = <0x2faf080>;
+					hactive = <0x2d0>;
+					vactive = <0x2d0>;
+					vsync-len = <0x10>;
+					vback-porch = <0x04>;
+					vfront-porch = <0x08>;
+					hsync-len = <0x78>;
+					hback-porch = <0x20>;
+					hfront-porch = <0xc8>;
+					vsync-active = <0x00>;
+					hsync-active = <0x00>;
+					de-active = <0x00>;
+					pixelclk-active = <0x00>;
+				};
+
+				ws-5inch-d {
+					clock-frequency = <0x4f78f88>;
+					hactive = <0x2d0>;
+					vactive = <0x500>;
+					vsync-len = <0x14>;
+					vback-porch = <0x14>;
+					vfront-porch = <0x14>;
+					hsync-len = <0x64>;
+					hback-porch = <0x64>;
+					hfront-porch = <0x50>;
+					vsync-active = <0x00>;
+					hsync-active = <0x00>;
+					de-active = <0x00>;
+					pixelclk-active = <0x00>;
+				};
+
+				ws-6inch25 {
+					clock-frequency = <0x4f78f88>;
+					hactive = <0x2d0>;
+					vactive = <0x618>;
+					vsync-len = <0x14>;
+					vback-porch = <0x14>;
+					vfront-porch = <0x14>;
+					hsync-len = <0x32>;
+					hback-porch = <0x32>;
+					hfront-porch = <0x32>;
+					vsync-active = <0x00>;
+					hsync-active = <0x00>;
+					de-active = <0x00>;
+					pixelclk-active = <0x00>;
+				};
+
+				ws-8inch8 {
+					clock-frequency = <0x4f78f88>;
+					hactive = <0x1e0>;
+					vactive = <0x780>;
+					vsync-len = <0x14>;
+					vback-porch = <0x14>;
+					vfront-porch = <0x14>;
+					hsync-len = <0x32>;
+					hback-porch = <0x32>;
+					hfront-porch = <0x32>;
+					vsync-active = <0x00>;
+					hsync-active = <0x00>;
+					de-active = <0x00>;
+					pixelclk-active = <0x00>;
+				};
+
+				ws-7inch-h {
+					clock-frequency = <0x4f78f88>;
+					hactive = <0x500>;
+					vactive = <0x2d0>;
+					vsync-len = <0x40>;
+					vback-porch = <0x40>;
+					vfront-porch = <0x40>;
+					hsync-len = <0x40>;
+					hback-porch = <0x40>;
+					hfront-porch = <0x40>;
+					vsync-active = <0x00>;
+					hsync-active = <0x00>;
+					de-active = <0x00>;
+					pixelclk-active = <0x00>;
+				};
+
+				ws-800-480 {
+					clock-frequency = <0x1c9c380>;
+					hactive = <0x320>;
+					vactive = <0x1e0>;
+					vsync-len = <0x16>;
+					vback-porch = <0x02>;
+					vfront-porch = <0x07>;
+					hsync-len = <0x2d>;
+					hback-porch = <0x02>;
+					hfront-porch = <0x83>;
+					vsync-active = <0x00>;
+					hsync-active = <0x00>;
+					de-active = <0x00>;
+					pixelclk-active = <0x00>;
+				};
+			};
+
+			ports {
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+
+				port@0 {
+					reg = <0x00>;
+
+					endpoint {
+						remote-endpoint = <0x1ea>;
+						phandle = <0x1e7>;
+					};
+				};
+			};
+		};
+	};
+
+	phy@ff670000 {
+		compatible = "rockchip,rk3506-dsi-dphy";
+		reg = <0xff670000 0x10000 0xff640000 0x10000>;
+		reg-names = "phy\0host";
+		clocks = <0x02 0x2b 0x02 0xe3 0x02 0xe4>;
+		clock-names = "ref\0pclk\0pclk_host";
+		#clock-cells = <0x00>;
+		resets = <0x02 0x15c>;
+		reset-names = "apb";
+		#phy-cells = <0x00>;
+		status = "okay";
+		phandle = <0x1e6>;
+	};
+
+	dsmc-slave {
+		compatible = "rockchip,dsmc-slave";
+		rockchip,clk-mode = <0x00>;
+		status = "disabled";
+		phandle = <0x1f3>;
+	};
+
+	adc-keys {
+		compatible = "adc-keys";
+		io-channels = <0x1f5 0x01>;
+		io-channel-names = "buttons";
+		keyup-threshold-microvolt = <0x1b7740>;
+		poll-interval = <0x64>;
+	};
+
+	fiq-debugger {
+		compatible = "rockchip,fiq-debugger";
+		rockchip,serial-id = <0x00>;
+		rockchip,wake-irq = <0x00>;
+		rockchip,irq-mode-enable = <0x01>;
+		rockchip,baudrate = <0x16e360>;
+		interrupts = <0x00 0x73 0x04>;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		work-led {
+			gpios = <0x136 0x00 0x00>;
+			linux,default-trigger = "heartbeat";
+		};
+	};
+
+	vcc-sys {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc_sys";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0x4c4b40>;
+		regulator-max-microvolt = <0x4c4b40>;
+		phandle = <0x1f6>;
+	};
+
+	vcc-3v3 {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc_3v3";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0x325aa0>;
+		regulator-max-microvolt = <0x325aa0>;
+		vin-supply = <0x1f6>;
+		phandle = <0x137>;
+	};
+
+	vcc-1v8 {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc_1v8";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0x1b7740>;
+		regulator-max-microvolt = <0x1b7740>;
+		vin-supply = <0x137>;
+		phandle = <0x148>;
+	};
+
+	vcc-ddr {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc_ddr";
+		regulator-always-on;
+		regulator-boot-on;
+		vin-supply = <0x1f6>;
+	};
+
+	vdd-0v9 {
+		compatible = "regulator-fixed";
+		regulator-name = "vdd_0v9";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0xdbba0>;
+		regulator-max-microvolt = <0xdbba0>;
+		vin-supply = <0x1f6>;
+	};
+
+	vdd-cpu {
+		compatible = "regulator-fixed";
+		regulator-name = "vdd_cpu";
+		regulator-boot-on;
+		regulator-always-on;
+		regulator-min-microvolt = <0x7a120>;
+		regulator-max-microvolt = <0x16e360>;
+		vin-supply = <0x05>;
+		phandle = <0x05>;
+	};
+
+	chosen {
+		bootargs = "earlycon=uart8250,mmio32,0xff0a0000 console=tty1 console=ttyFIQ0 root=/dev/mmcblk0p3 rootfstype=ext4 rootwait snd_aloop.index=7 snd_aloop.use_raw_jiffies=1";
+	};
+
+	wireless-bluetooth {
+		compatible = "bluetooth-platdata";
+		BT,power_gpio = <0x136 0x15 0x00>;
+		status = "okay";
+	};
+
+	vcc3v3-lcd {
+		status = "okay";
+		compatible = "regulator-fixed";
+		pinctrl-names = "default";
+		pinctrl-0 = <0x1f7>;
+		regulator-name = "vcc3v3_lcd";
+		regulator-always-on;
+		phandle = <0x1e8>;
+	};
+};

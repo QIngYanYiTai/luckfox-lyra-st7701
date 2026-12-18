@@ -1,0 +1,29 @@
+# Third-party and firmware notice
+
+This project is not affiliated with or endorsed by Luckfox, Rockchip, Espressif, or the
+display/module vendor.
+
+## Boot images
+
+`current/p2.img.gz.part00..02` and `previous/p2.img.gz.part00..02` are gzip-compressed,
+segmented modified copies of the boot partition of the official Luckfox Lyra Zero W
+firmware image used for testing (assembled p2.img.gz SHA-256 in `p2.img.gz.sha256`;
+uncompressed p2 SHA-256 in `p2.img.sha256`). They contain the stock kernel,
+resource image, and device tree data. Only the resource DTB and its hashes differ from the
+stock boot partition. The Linux kernel is licensed under GPL-2.0 (see the kernel source
+provided by Luckfox); other components may be subject to vendor terms. Users are responsible
+for complying with those terms before redistributing these images.
+
+## Display initialization data
+
+The ST7701 initialization sequence was obtained from the vendor-provided DE040_ST7701
+ESP32-P4 test package and adapted for the Linux panel driver (RGB888, SWRESET). The original
+vendor test code and specifications remain the property of their respective owners.
+
+## Other references
+
+- Linux kernel panel drivers and documentation
+- Espressif ESP-IDF DPI / ESP LCD ST7701 component
+- Raspberry Pi kernel and documentation
+
+No third-party source trees are included in this repository; references are cited in the docs.

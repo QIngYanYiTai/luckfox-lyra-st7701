@@ -1,0 +1,12 @@
+name: v1-20261218-pclk30-88hz
+date: 2026-12-18
+platform: Luckfox Lyra Zero W (RK3506G)
+kernel: 6.1.99 #2 SMP PREEMPT armv7l
+panel: DE040_ST7701 480x480 2-lane RGB888
+timing: DPI 30 MHz, HBP/HFP 50/50, VBP/VFP 50/50, HSW/VSW 2/2
+refresh: measured 88.563 Hz (mean 11.2914 ms, jitter sd 0.0113 ms)
+use: high-refresh / UI profile, DCLK at panel spec maximum 30 MHz
+dsi: flags=0xc03, lane-rate=500 Mb/s, lanes=2, format=RGB888 (0x3A=0x77)
+init: DCS SWRESET 0x01 (20 ms) + 35 vendor commands, MADCTL 0x36=0x00
+orientation: correct as confirmed by user; do not flip
+p2_sha256: b1628368d5e253171408baa3c63847c211cbb2c8c64226d6dc5142db7058b546
