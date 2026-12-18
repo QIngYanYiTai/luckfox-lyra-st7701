@@ -6,6 +6,9 @@
 
 - 板子：Luckfox Lyra Zero W（RK3506G，3 个 ARMv7 核，约 463 MiB 内存）
 - 内核：`6.1.99 #2 SMP PREEMPT armv7l`
+- 系统镜像：社区 Ubuntu 镜像
+  [onepiecettt/luckfox-ubuntu-images](https://github.com/onepiecettt/luckfox-ubuntu-images)
+  （非 Luckfox 官方发布）
 - 面板：DE040_ST7701 480×480，2-lane MIPI DSI，RGB888
 - DSI：`flags=0xc03`，`rockchip,lane-rate=500`（驱动日志 504×2 Mbps），`dsi,format=0`
 - 初始化序列：SWRESET `0x01`（20 ms）+ 35 条厂商命令，MADCTL `0x36=0x00`

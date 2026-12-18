@@ -1,6 +1,8 @@
 #!/bin/bash
 # Luckfox Lyra Zero W + DE040_ST7701 480x480: one-shot boot image deployment.
 # It replaces only the boot partition (p2), verifies the result, and reboots.
+# The tested system and the original p2 backup come from the community Ubuntu image
+# https://github.com/onepiecettt/luckfox-ubuntu-images (not a Luckfox official release).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -84,14 +86,14 @@ usage() {
 
   current   (默认) 60 Hz 视频优化版: 20 MHz, VFP=41, 实测 59.973 Hz
   previous  高刷新版: 30 MHz, 实测 88.563 Hz
-  factory   恢复原厂 p2 (使用 ${BACKUP_DIR}/factory_p2.img 或 ./factory/p2.img)
+  factory   恢复镜像原始 p2 (使用 ${BACKUP_DIR}/factory_p2.img 或 ./factory/p2.img)
   --rollback    等同于 --version previous
   --check       只检查设备和镜像，不写入
   --no-reboot   写入并校验成功后不自动重启
   --force       允许覆盖未知的当前 p2 (有风险，默认拒绝)
 
 刷写前会自动备份当前 p2 到 ${BACKUP_DIR}/last_before_flash.img；
-如果首次在 stock 系统上运行，还会保留 ${BACKUP_DIR}/factory_p2.img。
+如果首次在未修改的镜像系统上运行，还会保留 ${BACKUP_DIR}/factory_p2.img。
 current/previous 支持 p2.img、p2.img.gz 或 p2.img.gz.part* 分段；压缩镜像会先拼接/解压到临时文件并校验未压缩哈希。
 EOF
 }
@@ -152,7 +154,7 @@ if [ "$VERSION" = "factory" ]; then
     elif [ -f "$SCRIPT_DIR/factory/p2.img" ]; then
         TARGET_IMAGE="$SCRIPT_DIR/factory/p2.img"
     else
-        echo "找不到原厂 p2 备份。请先把原厂 p2 放到 $BACKUP_DIR/factory_p2.img" >&2
+        echo "找不到镜像原始 p2 备份。请先把镜像原始 p2 放到 $BACKUP_DIR/factory_p2.img" >&2
         exit 1
     fi
     VERSION_NAME="factory"
@@ -253,7 +255,7 @@ BLOCKDEV="$(command -v blockdev || true)"
 if [ -z "$BLOCKDEV" ]; then BLOCKDEV="/usr/sbin/blockdev"; fi
 BOOT_SIZE="$("$BLOCKDEV" --getsize64 "$BOOT_DEV" 2>/dev/null || echo 0)"
 if [ "$BOOT_SIZE" != "12582912" ]; then
-    echo "boot 分区大小不是 12 MiB: $BOOT_SIZE；该官方镜像布局不受支持" >&2
+    echo "boot 分区大小不是 12 MiB: $BOOT_SIZE；该 Ubuntu 镜像布局不受支持" >&2
     exit 1
 fi
 
@@ -292,11 +294,11 @@ fi
 
 mkdir -p "$BACKUP_DIR"
 if [ "$CURRENT_SHA" = "$FACTORY_P2_SHA256" ] && [ ! -f "$BACKUP_DIR/factory_p2.img" ]; then
-    echo "保存原厂 p2 备份..."
+    echo "保存镜像原始 p2 备份..."
     dd if="$BOOT_DEV" of="$BACKUP_DIR/factory_p2.img" bs=1M
     sync
     if [ "$(sha256sum "$BACKUP_DIR/factory_p2.img" | awk '{print $1}')" != "$CURRENT_SHA" ]; then
-        echo "原厂备份校验失败" >&2
+        echo "镜像原始备份校验失败" >&2
         exit 1
     fi
 fi

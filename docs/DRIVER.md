@@ -7,7 +7,9 @@
 - 触控：FT6336U（当前未接入/未验证）
 - 背光：由转接板升压电路供电，当前默认常亮
 - 开发板：Luckfox Lyra Zero W（RK3506G）
-- 内核：Linux 6.1.99（官方镜像）
+- 内核：Linux 6.1.99 #2（来自社区 Ubuntu 镜像
+  [onepiecettt/luckfox-ubuntu-images](https://github.com/onepiecettt/luckfox-ubuntu-images)，
+  不是 Luckfox 官方发布）
 
 ## Luckfox 上使用的驱动方案
 
@@ -55,7 +57,7 @@ dsi@ff640000 {
 ## 初始化的关键：SWRESET
 
 供应商 ESP-IDF 的 `esp_lcd_st7701` 在 `reset_gpio_num = -1` 时会发送 DCS SWRESET `0x01` 并等待 20 ms；
-Linux 的 `panel-simple-dsi` 不会自动发送这条命令。原厂 35 条初始化命令本身也不包含 SWRESET。
+Linux 的 `panel-simple-dsi` 不会自动发送这条命令。厂商提供的 35 条初始化命令本身也不包含 SWRESET。
 缺少它时，面板停留在上电/之前的状态，表现为白屏但背光亮。
 
 最终 309 字节的 `panel-init-sequence` 开头为：
@@ -78,7 +80,7 @@ Linux 的 `panel-simple-dsi` 不会自动发送这条命令。原厂 35 条初�
 
 1. U-Boot 加载 FIT 时会打印 fdt 的 hash，但内核实际运行的设备树来自
    `resource.img` 内的 `rk-kernel.dtb`。
-2. 只替换 FIT 的 `fdt` 节点，运行中的 `/sys/firmware/devicetree` 仍是原厂 800×1280 配置。
+2. 只替换 FIT 的 `fdt` 节点，运行中的 `/sys/firmware/devicetree` 仍是该镜像原始的 800×1280 配置。
 3. 最终方案保持库存 FIT 布局，只替换 resource 内的 DTB（偏移 0x800，大小 68801），
    更新其 SHA-1（resource 偏移 0x2e0）和 FIT 的 resource SHA-256（FIT 头偏移 0x2e8）。
 
